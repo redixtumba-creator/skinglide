@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><title>Touch Skins 2.0</title><style>
+*{box-sizing:border-box;user-select:none;transition:all 0.2s ease}html,body{width:100%;height:100%;margin:0;padding:0;background:#0e0e10;color:#fff;font-family:'Segoe UI',sans-serif}
+body{display:flex;flex-direction:column;overflow-x:hidden}.header{background:#16161a;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #222227}
+.logo-text{font-size:22px;font-weight:bold;color:#a55eea}.theme-btn{background:none;border:none;font-size:22px;cursor:pointer}
+.main-container{max-width:1100px;width:100%;margin:0 auto;padding:30px 20px;flex-grow:1;text-align:center}.title{font-size:32px;font-weight:bold;margin-bottom:5px}.subtitle{font-size:15px;color:#5c5c64;margin-bottom:30px}
+.tabs-menu{display:flex;justify-content:center;gap:15px;margin-bottom:25px}.tab-button{background:#16161a;border:1px solid #222227;color:#8a8a93;padding:10px 25px;border-radius:20px;font-weight:bold;cursor:pointer}
+.tab-button.active{background:#5f5dbb;color:#fff;border-color:#5f5dbb;box-shadow:0 4px 15px rgba(95,93,187,0.3)}.search-bar{width:100%;max-width:450px;background:#16161a;border:1px solid #222227;padding:12px 20px;border-radius:25px;color:#fff;outline:none;margin-bottom:30px}
+.sliders-panel{background:#16161a;border:1px solid #222227;padding:15px 25px;border-radius:15px;max-width:600px;margin:0 auto 35px;display:flex;justify-content:space-around;gap:20px;flex-wrap:wrap}
+.slider-group{display:flex;flex-direction:column;align-items:flex-start;gap:5px;font-size:13px;color:#8a8a93}.slider-group input{width:160px;accent-color:#5f5dbb;cursor:pointer}
+.items-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;width:100%;margin-bottom:40px}
+.item-card{background:#16161a;border:1px solid #222227;border-radius:12px;padding:20px 15px;cursor:pointer;text-align:center}
+.item-card:hover{transform:translateY(-8px);border-color:#a55eea;box-shadow:0 8px 20px rgba(165,94,234,0.2)}.item-card img{width:110px;height:110px;object-fit:contain;margin-bottom:12px;filter:drop-shadow(0 6px 10px rgba(0,0,0,0.6))}
+.item-type{font-size:11px;color:#5c5c64;text-transform:uppercase;font-weight:bold;margin-bottom:6px}.item-name{font-size:13px;font-weight:bold;color:#fff}
+.btn-launch{background:#5f5dbb;color:white;border:none;padding:16px 45px;font-size:16px;font-weight:bold;border-radius:30px;cursor:pointer;display:inline-flex;align-items:center;gap:12px;box-shadow:0 4px 18px rgba(95,93,187,0.3);margin-bottom:40px}
+.btn-launch:hover{background:#4d4ba3;transform:translateY(-5px);box-shadow:0 12px 25px rgba(95,93,187,0.5)}
+.run-icon{width:18px;height:18px;background:currentColor;clip-path:polygon(40% 0%,60% 0%,60% 20%,40% 20%,40% 30%,70% 30%,80% 45%,65% 50%,55% 40%,40% 40%,40% 60%,65% 80%,55% 90%,30% 70%,30% 35%,15% 50%,5% 40%,25% 20%)}.footer-spacer{height:40px;width:100%}
+.auth-wrapper{min-height:80vh;display:flex;align-items:center;justify-content:center}.auth-card{background:#16161a;border:1px solid #222227;border-radius:24px;padding:40px;width:100%;max-width:400px;text-align:center}
+.input-group{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;text-align:left}.input-group label{font-size:13px;color:#8a8a93}.input-field{width:100%;background:#0e0e10;border:1px solid #222227;padding:14px 20px;border-radius:30px;color:#fff;outline:none}
+.switch-mode{font-size:13px;color:#8a8a93;margin-top:25px}.switch-link{color:#a55eea;font-weight:bold;cursor:pointer;margin-left:5px}.hidden{display:none!important}
+body.pink{background:#ff79da}body.pink .header,body.pink .sliders-panel,body.pink .tab-button,body.pink .item-card{background:#ff9ff3;border-color:#f368e0}body.pink .tab-button.active,body.pink .btn-launch{background:#f368e0;box-shadow:0 4px 15px rgba(243,104,224,0.4)}
+body.light{background:#fff;color:#1e1e24}body.light .header,body.light .sliders-panel,body.light .item-card,body.light .search-bar{background:#fff;border-color:#dcdde1;color:#1e1e24}body.light .tab-button{background:#fff;border-color:#dcdde1;color:#7f8c8d}body.light .item-name{color:#1e1e24}
+</style></head><body>
+    <div class="header"><div class="logo-text">Touch Skins 2.0</div><button class="theme-btn" onclick="toggleTheme()">☀️</button></div>
+    <div id="auth-screen" class="auth-wrapper"><div class="auth-card">
+        <div id="login-block">
+            <div class="title">Войти в аккаунт</div><div class="subtitle">Авторизуйтесь для доступа к читу</div>
+            <div class="input-group"><label>Логин</label><input type="text" class="input-field" id="login-user" placeholder="Ваш логин"></div>
+            <div class="input-group"><label>Пароль</label><input type="password" class="input-field" id="login-pass" placeholder="••••••••"></div>
+            <button class="btn-launch" style="width:100%;margin-bottom:0" onclick="submitAuth('login')">Войти</button>
+            <div class="switch-mode">Нет аккаунта?<span class="switch-link" onclick="toggleForm(true)">Создать аккаунт</span></div>
+        </div>
+        <div id="register-block" class="hidden">
+            <div class="title">Регистрация</div><div class="subtitle">Создайте новый профиль софта</div>
+            <div class="input-group"><label>Придумайте логин</label><input type="text" class="input-field" id="reg-user" placeholder="Логин"></div>
+            <div class="input-group"><label>Придумайте пароль</label><input type="password" class="input-field" id="reg-pass" placeholder="••••••••"></div>
+            <button class="btn-launch" style="width:100%;margin-bottom:0" onclick="submitAuth('register')">Создать аккаунт</button>
+            <div class="switch-mode">Уже есть профиль?<span class="switch-link" onclick="toggleForm(false)">Войти</span></div>
+        </div>
+    </div></div>
+    <div id="main-screen" class="main-container hidden">
+        <div class="title">Создайте свой инвентарь</div><div class="subtitle">Выбирайте скины, настраивайте износ и запускайте игру</div>
+        <div class="tabs-menu"><button class="tab-button active" onclick="switchCategory('skins',this)">Скины</button><button class="tab-button" onclick="switchCategory('stickers',this)">Наклейки</button><button class="tab-button" onclick="switchCategory('charms',this)">Брелки</button></div>
+        <input type="text" class="search-bar" id="search" placeholder="Поиск предмета..." oninput="filterItems()">
+        <div class="sliders-panel">
+            <div class="slider-group"><label>Wear: <span id="wear-val">0.00</span></label><input type="range" id="wear-slider" min="0" max="1" step="0.01" value="0" oninput="document.getElementById('wear-val').innerText=this.value"></div>
+            <div class="slider-group"><label>Seed: <span id="seed-val">1</span></label><input type="range" id="seed-slider" min="1" max="1000" step="1" value="1" oninput="document.getElementById('seed-val').innerText=this.value"></div>
+        </div>
+        <div class="items-grid" id="grid"></div>
+        <button class="btn-launch" onclick="launchGame()"><span>Запустить игру с читом</span><div class="run-icon"></div></button>
+    </div>
+    <script>
+        let currentTheme=0,activeCategory='skins',inventoryQueue=;
+        const database={
+            skins:[
+                {id:962,type:'AK-47',name:'Поток информации',img:'https://akamaihd.net'},
+                {id:344,type:'AWP',name:'Dragon Lore',img:'https://akamaihd.net'},
+                {id:38,type:'Нож-бабочка',name:'Градиент',img:'https://akamaihd.net'}
+            ],
+            stickers:[{id:1001,type:'Наклейка',name:'Titan 2014',img:'https://akamaihd.net'}],
+            charms:[{id:2001,type:'Брелок',name:'Саня',img:'https://akamaihd.net'}]
+        };
+        function toggleForm(r){if(r){document.getElementById('login-block').classList.add('hidden');document.getElementById('register-block').classList.remove('hidden')}else{document.getElementById('register-block').classList.add('hidden');document.getElementById('login-block').classList.remove('hidden')}}
+        function submitAuth(t){
+            let u=document.getElementById(t==='login'?'login-user':'reg-user').value.trim();
+            let p=document.getElementById(t==='login'?'login-pass':'reg-pass').value.trim();
+            if(!u||!p){alert('Заполните поля!');return}
+            if(t==='register'){
+                localStorage.setItem(u,p);alert('Аккаунт успешно создан!');toggleForm(false);return;
+            }
+            if(t==='login'){
+                let savedPass=localStorage.getItem(u);
+                if(savedPass&&savedPass===p){
+                    alert('Успешный вход!');document.getElementById('auth-screen').classList.add('hidden');document.getElementById('main-screen').classList.remove('hidden');renderItems(database.skins);
+                }else{alert('Неверный логин или пароль!');}
+            }
+        }
+        function renderItems(l){const g=document.getElementById('grid');g.innerHTML='';l.forEach(i=>{g.innerHTML+=`<div class="item-card" onclick="addItemToLauncher('${i.type}',${i.id})"><img src="${i.img}"><div class="item-type">${i.type}</div><div class="item-name">${i.name}</div></div>`})}
+        function switchCategory(c,b){activeCategory=c;document.querySelectorAll('.tab-button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderItems(database[c])}
+        function filterItems(){const q=document.getElementById('search').value.toLowerCase();const f=database[activeCategory].filter(i=>i.name.toLowerCase().includes(q)||i.type.toLowerCase().includes(q));renderItems(f)}
+        function addItemToLauncher(t,id){const w=parseFloat(document.getElementById('wear-slider').value),s=parseInt(document.getElementById('seed-slider').value);inventoryQueue.push({weapon:t,skin_id:id,wear:w,seed:s});alert(t+' добавлен в софт!')}
+        function launchGame(){alert('Инвентарь сохранен! Запустите CS2 через Steam.');}
+        function toggleTheme(){currentTheme=(currentTheme+1)%3;document.body.className='';const b=document.querySelector('.theme-btn');if(currentTheme===0)b.innerText="☀️";else if(currentTheme===1){document.body.classList.add('light');b.innerText="🌙"}else{document.body.classList.add('pink');b.innerText="🌸"}}
+    </script>
+</body></html>
