@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkinGlide — Скинченджер CS2 (BETA)</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root {
+    --bg: #070911; --bg-grad: radial-gradient(circle at 18% 0%, rgba(99,102,241,0.18), transparent 45%), radial-gradient(circle at 85% 20%, rgba(168,85,247,0.14), transparent 45%);
+    --panel: rgba(17, 21, 34, 0.96); --card: #161c2e; --text: #f8fafc; --sub: #94a3b8;
+    --border: rgba(99, 102, 241, 0.28); --accent: #6366f1; --accent2: #8b5cf6;
+    --glow: 0 10px 30px rgba(99, 102, 241, 0.35);
+    --custom-bg: none;
+    --bg-blur: 0px; --bg-brightness: 1; --bg-saturate: 1; --bg-opacity: 1; --bg-overlay: 0.55;
+    --cards-blur: 0px; --cards-brightness: 1; --cards-hue: 0deg; --cards-grayscale: 0;
+  }
+  body.accent-emerald { --accent: #10b981; --accent2: #059669; --border: rgba(16,185,129,0.3); --glow: 0 10px 30px rgba(16,185,129,0.32); }
+  body.accent-ruby { --accent: #f43f5e; --accent2: #e11d48; --border: rgba(244,63,94,0.3); --glow: 0 10px 30px rgba(244,63,94,0.32); }
+  body.accent-gold { --accent: #f59e0b; --accent2: #d97706; --border: rgba(245,158,11,0.32); --glow: 0 10px 30px rgba(245,158,11,0.32); }
+  body.accent-blue { --accent: #3b82f6; --accent2: #2563eb; --border: rgba(59,130,246,0.3); --glow: 0 10px 30px rgba(59,130,246,0.32); }
+  body.accent-pink { --accent: #ec4899; --accent2: #db2777; --border: rgba(236,72,153,0.3); --glow: 0 10px 30px rgba(236,72,153,0.32); }
+  body.accent-orange { --accent: #f97316; --accent2: #ea580c; --border: rgba(249,115,22,0.3); --glow: 0 10px 30px rgba(249,115,22,0.32); }
+  body.accent-teal { --accent: #14b8a6; --accent2: #0d9488; --border: rgba(20,184,166,0.3); --glow: 0 10px 30px rgba(20,184,166,0.32); }
+  body.light { --bg: #eef2f9; --bg-grad: radial-gradient(circle at 20% 0%, rgba(99,102,241,0.12), transparent 50%); --panel: rgba(255,255,255,0.97); --card: #f8fafc; --text: #0f172a; --sub: #475569; --border: rgba(99,102,241,0.22); --accent: #4f46e5; --accent2: #7c3aed; --glow: 0 10px 25px rgba(79,70,229,0.22); }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: var(--bg); background-image: var(--bg-grad); background-size: cover; background-position: center; background-attachment: fixed; color: var(--text); min-height: 100vh; font-size: 15px; transition: 0.2s; overflow-x: hidden; }
+  body.has-custom-bg { background-image: none !important; }
+  body.has-custom-bg::before {
+    content: ""; position: fixed; inset: 0;
+    background-image: var(--custom-bg); background-size: cover; background-position: center; background-attachment: fixed;
+    filter: blur(var(--bg-blur)) brightness(var(--bg-brightness)) saturate(var(--bg-saturate));
+    opacity: var(--bg-opacity);
+    z-index: -2;
+  }
+  body.has-custom-bg::after { content: ""; position: fixed; inset: 0; background: rgba(0,0,0,var(--bg-overlay)); z-index: -1; pointer-events: none; }
+  body.light.has-custom-bg::after { background: rgba(255,255,255,var(--bg-overlay)); }
+  .hidden { display: none !important; }
+  svg.lucide { width: 17px; height: 17px; stroke-width: 2.2; flex-shrink: 0; }
+  .btn { padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--text); font-weight: 700; font-size: 13.5px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: 0.16s; }
+  .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; box-shadow: var(--glow); }
+  .btn-primary:hover { filter: brightness(1.08); }
+  .btn-danger { background: rgba(239,68,68,0.14); color: #f87171; border-color: rgba(239,68,68,0.35); }
+  .btn-danger:hover { background: #ef4444; color: #fff; }
+  .input { width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 14px; outline: none; transition: 0.15s; }
+  .input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,102,241,0.18); }
+  .nav { max-width: 1220px; margin: 0 auto; padding: 18px 26px; display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 900; font-size: 21px; cursor: pointer; }
+  .brand-logo { width: 40px; height: 40px; border-radius: 12px; background: #12141c; display: flex; align-items: center; justify-content: center; border: 1px solid var(--accent); box-shadow: var(--glow); flex-shrink: 0; }
+  .nav-links { display: flex; gap: 26px; font-size: 14.5px; font-weight: 600; color: var(--sub); }
+  .nav-links a { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s; }
+  .nav-links a:hover { color: var(--text); }
+  .hero { max-width: 1180px; margin: 16px auto; padding: 48px 40px; border-radius: 26px; background: var(--panel); border: 1px solid var(--border); display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; box-shadow: 0 24px 60px rgba(0,0,0,0.35); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 13px; border-radius: 99px; font-size: 12px; font-weight: 800; background: rgba(99,102,241,0.16); color: var(--accent); border: 1px solid var(--border); margin-bottom: 14px; }
+  .hero h1 { font-size: 40px; line-height: 1.15; margin-bottom: 14px; font-weight: 900; }
+  .hero p { font-size: 15.5px; color: var(--sub); line-height: 1.6; margin-bottom: 26px; }
+  .hero-showcase { background: linear-gradient(145deg, #1e1b4b, #312e81 55%, #4c1d95); border-radius: 22px; padding: 30px; text-align: center; color: #fff; border: 1px solid rgba(167,139,250,0.45); box-shadow: 0 24px 50px rgba(79,70,229,0.4); position: relative; overflow: hidden; }
+  .hero-showcase img { width: 270px; height: 175px; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(0,0,0,0.65)); z-index: 2; position: relative; }
+  .stats-row { max-width: 1180px; margin: 20px auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .stat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 20px; text-align: center; }
+  .stat-val { font-size: 25px; font-weight: 900; color: var(--accent); }
+  .stat-lbl { font-size: 13px; color: var(--sub); margin-top: 4px; font-weight: 600; }
+  .features-grid { max-width: 1180px; margin: 22px auto 52px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .feat-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 24px; }
+  .feat-ico { width: 42px; height: 42px; border-radius: 12px; background: rgba(99,102,241,0.16); color: var(--accent); display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
+  .feat-card h3 { font-size: 17.5px; margin-bottom: 8px; }
+  .feat-card p { font-size: 14px; color: var(--sub); line-height: 1.55; }
+  .auth-box { max-width: 420px; margin: 65px auto; background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 30px; box-shadow: 0 24px 50px rgba(0,0,0,0.35); }
+  .auth-tabs { display: flex; gap: 10px; margin: 16px 0; }
+  .auth-tab { flex: 1; padding: 11px; border-radius: 12px; border: 1px solid var(--border); background: var(--card); color: var(--sub); font-weight: 700; font-size: 14px; cursor: pointer; }
+  .auth-tab.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; border: none; }
+  .app-layout { display: flex; min-height: 100vh; }
+  .sidebar { width: 258px; background: var(--panel); border-right: 1px solid var(--border); padding: 20px 14px; display: flex; flex-direction: column; justify-content: space-between; flex-shrink: 0; z-index: 10;}
+  .menu-item { padding: 12px 15px; border-radius: 12px; font-size: 14.5px; font-weight: 700; color: var(--sub); cursor: pointer; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; transition: 0.15s; }
+  .menu-left { display: flex; align-items: center; gap: 11px; }
+  .menu-item:hover { background: var(--card); color: var(--text); }
+  .menu-item.active { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: var(--glow); }
+  .menu-item.locked-tab { opacity: 0.65; }
+  .main-area { flex: 1; padding: 22px 28px; overflow-y: auto; }
+  .topbar { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 13px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; position: relative; }
+  .slot-badge { padding: 6px 13px; border-radius: 10px; background: rgba(99,102,241,0.16); color: var(--accent); font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+  .user-pill { display: flex; align-items: center; gap: 9px; padding: 5px 13px; border-radius: 13px; border: 1px solid var(--border); background: var(--card); cursor: pointer; font-weight: 700; font-size: 14px; }
+  .user-pill:hover { border-color: var(--accent); }
+  .avatar-circle { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; overflow: hidden; flex-shrink: 0; }
+  .avatar-circle img { width: 100%; height: 100%; object-fit: cover; }
+  .user-dropdown { position: absolute; top: 64px; right: 20px; width: 230px; background: var(--panel); border: 1px solid var(--border); border-radius: 15px; padding: 8px; box-shadow: 0 18px 40px rgba(0,0,0,0.45); z-index: 90; }
+  .drop-btn { width: 100%; text-align: left; padding: 10px 13px; border-radius: 10px; border: none; background: transparent; color: var(--text); font-weight: 700; font-size: 13.5px; cursor: pointer; display: flex; align-items: center; gap: 9px; }
+  .drop-btn:hover { background: var(--card); }
+  .drop-btn.danger { color: #f87171; }
+  .drop-btn.danger:hover { background: rgba(239,68,68,0.15); }
+  .card-panel { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 22px; margin-bottom: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .toolbar { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; margin-bottom: 16px; }
+  .weapons-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+  .weapon-card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 15px 10px; text-align: center; cursor: pointer; position: relative; transition: 0.16s; display: flex; flex-direction: column; justify-content: space-between; min-height: 160px; }
+  .weapon-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--glow); }
+  .weapon-card.locked-cat { opacity: 0.78; border-style: dashed; border-color: #f59e0b; }
+  .weapon-count { position: absolute; top: 9px; right: 9px; padding: 2px 8px; border-radius: 7px; background: var(--card); color: var(--sub); font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; gap: 4px; }
+  .weapon-card.locked-cat .weapon-count { background: rgba(245,158,11,0.18); color: #fbbf24; }
+  .weapon-img-wrap { position: relative; width: 130px; height: 84px; margin: 8px auto 6px; }
+  .weapon-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4)); transition: opacity 0.6s ease-in-out; }
+  .weapon-name { font-size: 13.5px; font-weight: 700; color: var(--text); line-height: 1.25; }
+  .skin-card { border-radius: 17px; padding: 13px; cursor: pointer; color: #fff; display: flex; flex-direction: column; justify-content: space-between; min-height: 185px; transition: 0.18s; box-shadow: 0 10px 24px rgba(0,0,0,0.28); position: relative; z-index: 2; filter: blur(var(--cards-blur)) brightness(var(--cards-brightness)) hue-rotate(var(--cards-hue)) grayscale(var(--cards-grayscale)); }
+  .skin-card:hover { transform: translateY(-5px) scale(1.02); }
+  .rar-badge { align-self: flex-start; padding: 3px 9px; border-radius: 7px; background: rgba(0,0,0,0.38); font-size: 10.5px; font-weight: 800; }
+  .skin-card img { width: 140px; height: 92px; object-fit: contain; margin: 5px auto; filter: drop-shadow(0 10px 18px rgba(0,0,0,0.65)); }
+  .skin-sub { font-size: 11px; opacity: 0.88; font-weight: 600; }
+  .skin-title { font-size: 13.5px; font-weight: 800; line-height: 1.2; }
+  .modal-backdrop { position: fixed; inset: 0; background: rgba(5,7,14,0.82); backdrop-filter: blur(7px); display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
+  .modal-box { width: 100%; max-width: 470px; background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 22px; box-shadow: 0 28px 60px rgba(0,0,0,0.55); max-height: 92vh; overflow-y: auto; }
+  .preview-stage { height: 175px; border-radius: 15px; background: radial-gradient(circle, rgba(99,102,241,0.22), transparent); display: flex; align-items: center; justify-content: center; margin: 12px 0; overflow: hidden; }
+  .preview-stage img { width: 250px; height: 155px; object-fit: contain; filter: drop-shadow(0 18px 28px rgba(0,0,0,0.7)); }
+  .form-row { margin-top: 11px; }
+  .form-row label { display: block; font-size: 12px; font-weight: 700; color: var(--sub); margin-bottom: 4px; }
+  .prem-tool { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+  .prem-tool h4 { font-size: 13.5px; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+  .prem-tool p { font-size: 11.5px; color: var(--sub); margin-bottom: 10px; line-height: 1.4; }
+  .avatar-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 10px; }
+  .avatar-option { width: 100%; aspect-ratio: 1; border-radius: 50%; border: 2px solid transparent; cursor: pointer; overflow: hidden; transition: 0.15s; background: #1e1b4b; display: flex; align-items: center; justify-content: center; }
+  .avatar-option:hover { border-color: var(--accent); transform: scale(1.1); }
+  .avatar-option.selected { border-color: var(--accent); box-shadow: 0 0 10px rgba(99,102,241,0.5); }
+  .avatar-option img { width: 100%; height: 100%; object-fit: cover; }
+
+  #palette-panel { position: fixed; top: 80px; right: 30px; width: 340px; background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.5); z-index: 200; max-height: 80vh; overflow-y: auto; }
+  #palette-panel h4 { font-size: 13px; margin-bottom: 10px; color: var(--sub); font-weight: 700; }
+  .swatch-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .swatch { aspect-ratio: 1; border-radius: 10px; border: 2px solid transparent; cursor: pointer; transition: 0.15s; position: relative; }
+  .swatch:hover { transform: scale(1.08); border-color: #fff; }
+  .swatch.selected { border-color: var(--text); box-shadow: 0 0 0 3px var(--accent); }
+  .swatch-mine { position: relative; }
+  .swatch-mine .del { position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: #ef4444; color: #fff; border: none; font-size: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+
+  #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
+  .toast { background: var(--panel); border: 1px solid var(--accent); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: var(--glow); opacity: 0; transform: translateX(100%); transition: 0.3s; pointer-events: auto; }
+  .toast.show { opacity: 1; transform: translateX(0); }
+
+  .profile-banner { height: 180px; border-radius: 20px; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 16px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 20px; }
+  .profile-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .profile-banner .info { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+  .profile-avatar-lg { width: 84px; height: 84px; border-radius: 50%; border: 3px solid #fff; overflow: hidden; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #fff; }
+  .profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
+  .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+</style>
+</head>
+<body>
+
+<div id="toast-container"></div>
+
+<div id="palette-panel" class="hidden">
+  <h4>Стандартные цвета</h4>
+  <div class="swatch-grid" id="swatch-grid"></div>
+  <h4 style="margin-top:14px;">Свой цвет</h4>
+  <div style="display:flex; gap:8px; margin-bottom:8px;">
+    <input type="color" id="custom-color-input" value="#6366f1" style="width:50px;height:40px;border:none;background:transparent;cursor:pointer;border-radius:8px;">
+    <button class="btn btn-primary" style="flex:1;" onclick="applyCustomColor()">Применить</button>
+    <button class="btn" style="flex:1;" onclick="saveMyColor()">+ В мои цвета</button>
+  </div>
+  <h4 style="margin-top:14px;">Мои цвета <span id="my-colors-count" style="color:var(--sub);font-weight:400;">(0)</span></h4>
+  <div class="swatch-grid" id="my-colors-grid"></div>
+</div>
+
+<div id="view-landing">
+  <nav class="nav">
+    <div class="brand" onclick="showLanding()"><div class="brand-logo"><svg width="24" height="24" viewBox="0 0 100 100"><polygon points="15,40 55,15 88,15 50,45 26,45" fill="#6370f7"/><polygon points="85,60 45,85 12,85 50,55 74,55" fill="#8b5cf6"/><polygon points="22,50 78,50 73,54 27,54" fill="#fff"/></svg></div><span>SkinGlide</span><span style="font-size:12px; background:var(--accent); color:#fff; padding:2px 8px; border-radius:99px; margin-left:8px;">BETA</span></div>
+    <div class="nav-links"><a onclick="showLanding()">Главная</a><a onclick="document.getElementById('feat-anchor').scrollIntoView({behavior:'smooth'})">Преимущества</a><a onclick="openAuth('register')">Бесплатный доступ</a></div>
+    <div style="display:flex; gap:10px; align-items:center;">
+      <button class="btn hidden" id="palette-btn-landing" onclick="togglePalette(event)" title="Палитра"><i data-lucide="palette"></i></button>
+      <button class="btn" onclick="toggleTheme()" id="theme-toggle-1"><i data-lucide="sun"></i></button>
+      <button class="btn" onclick="openAuth('login')">Вход</button>
+      <button class="btn btn-primary" onclick="openAuth('register')">Регистрация</button>
+    </div>
+  </nav>
+  <div class="hero">
+    <div>
+      <span class="pill"><i data-lucide="sparkles"></i> ПОЛНЫЙ КАТАЛОГ СКИНОВ CS2</span>
+      <h1>Играй в CS2 с дорогими скинами — бесплатно.</h1>
+      <p>Все раскраски оружия, ножи, перчатки, агенты и 11 000+ наклеек в браузере с прямой привязкой к лаунчеру SkinGlide.</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;"><button class="btn btn-primary" onclick="openAuth('register')"><i data-lucide="rocket"></i> Начать бесплатно</button><button class="btn" onclick="openAuth('login')"><i data-lucide="log-in"></i> Войти в аккаунт</button></div>
+    </div>
+    <div class="hero-showcase">
+      <img id="hero-skin-img" src="https://raw.githubusercontent.com/ByMykel/counter-strike-image-tracker/main/static/panorama/images/econ/default_generated/weapon_knife_karambit_am_doppler_phase2_light_png.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22270%22 height=%22175%22%3E%3Crect width=%22270%22 height=%22175%22 fill=%22%231e1b4b%22/%3E%3Ctext x=%22135%22 y=%2290%22 fill=%22%23fff%22 font-size=%2216%22 text-anchor=%22middle%22%3EKarambit | Doppler%3C/text%3E%3C/svg%3E'" alt="Karambit Doppler">
+      <div style="font-weight:900; font-size:16px; margin-top:6px;">★ Karambit | Doppler</div>
+      <div style="font-size:12px; opacity:0.85; margin-top:4px;">Float 0.001 • Factory New • Steam CDN</div>
+    </div>
+  </div>
+  <div class="stats-row"><div class="stat-card"><div class="stat-val">93 685</div><div class="stat-lbl">Скачиваний</div></div><div class="stat-card"><div class="stat-val">118 916</div><div class="stat-lbl">Запусков</div></div><div class="stat-card"><div class="stat-val">19 397</div><div class="stat-lbl">Пользователей</div></div><div class="stat-card"><div class="stat-val">24</div><div class="stat-lbl">Сейчас онлайн</div></div></div>
+  <div class="features-grid" id="feat-anchor"><div class="feat-card"><div class="feat-ico"><i data-lucide="link"></i></div><h3>Привязка к лаунчеру</h3><p>При открытии сайта из лаунчера подтвердите привязку в один клик — инвентарь синхронизируется сам.</p></div><div class="feat-card"><div class="feat-ico"><i data-lucide="layers"></i></div><h3>Все раскраски CS2</h3><p>Полная база раскрасок на каждое оружие, ножи, перчатки, агентов, 11 000+ наклеек и брелоки.</p></div><div class="feat-card"><div class="feat-ico"><i data-lucide="crown"></i></div><h3>Элитный раздел Премиум</h3><p>Свой цвет, свой фон, фильтры, горячие клавиши и десятки инструментов.</p></div></div>
+</div>
+
+<div id="view-auth" class="hidden">
+  <nav class="nav"><div class="brand" onclick="showLanding()"><div class="brand-logo"><svg width="24" height="24" viewBox="0 0 100 100"><polygon points="15,40 55,15 88,15 50,45 26,45" fill="#6370f7"/><polygon points="85,60 45,85 12,85 50,55 74,55" fill="#8b5cf6"/><polygon points="22,50 78,50 73,54 27,54" fill="#fff"/></svg></div><span>SkinGlide</span></div><button class="btn" onclick="showLanding()"><i data-lucide="arrow-left"></i> На главную</button></nav>
+  <div class="auth-box">
+    <h2 id="auth-heading" style="font-size:22px; margin-bottom:6px;">Вход в аккаунт</h2>
+    <p id="auth-subtext" style="font-size:13.5px; color:var(--sub);">Введите логин и пароль</p>
+    <div id="auth-step-1">
+      <div class="auth-tabs"><button id="atab-login" class="auth-tab active" onclick="switchAuthTab('login')">Вход</button><button id="atab-reg" class="auth-tab" onclick="switchAuthTab('register')">Регистрация</button></div>
+      <div class="form-row"><label>Логин</label><input id="auth-nick" class="input" type="text" placeholder="Введите логин"></div>
+      <div class="form-row hidden" id="auth-email-row"><label>E-mail</label><input id="auth-email" class="input" type="email" placeholder="you@mail.com"></div>
+      <div class="form-row"><label>Пароль</label><input id="auth-pass" class="input" type="password" placeholder="Введите пароль"></div>
+      <div id="auth-error" class="hidden" style="margin-top:10px; font-size:13px; color:#f87171; background:rgba(239,68,68,0.1); padding:10px; border-radius:10px;"></div>
+      <button id="auth-submit-btn" class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="submitAuth()">Войти в аккаунт</button>
+      <div style="display:flex; align-items:center; margin: 20px 0; color: var(--sub); font-size: 12px;"><div style="flex:1; height:1px; background:var(--border);"></div><span style="padding:0 10px;">ИЛИ</span><div style="flex:1; height:1px; background:var(--border);"></div></div>
+      <div id="google-btn-wrap" style="display:flex; justify-content:center;"></div>
+      <button class="btn" style="width:100%; margin-top:20px;" onclick="loginViaLauncher()"><i data-lucide="monitor"></i> Авторизоваться через лаунчер</button>
+    </div>
+    <div id="auth-step-2" class="hidden">
+      <p style="font-size:13.5px; color:var(--sub); margin-bottom:12px;">Мы отправили 4-значный код на вашу почту <b id="verify-email-label"></b>.</p>
+      <div style="background:var(--accent); color:#fff; font-size:24px; font-weight:900; text-align:center; padding:10px; border-radius:10px; margin-bottom:15px;" id="debug-code">0000</div>
+      <div class="form-row"><label>Код из письма</label><input id="auth-code" class="input" type="text" placeholder="0000" maxlength="4" style="text-align:center; font-size:20px; letter-spacing:5px;"></div>
+      <div id="auth-code-error" class="hidden" style="margin-top:10px; font-size:13px; color:#f87171; background:rgba(239,68,68,0.1); padding:10px; border-radius:10px;"></div>
+      <button class="btn btn-primary" style="width:100%; margin-top:16px;" onclick="verifyCode()">Подтвердить и войти</button>
+      <button class="btn" style="width:100%; margin-top:10px;" onclick="showAuthStep(1)">Назад</button>
+    </div>
+  </div>
+</div>
+
+<div id="view-app" class="app-layout hidden">
+  <aside class="sidebar">
+    <div>
+      <div class="brand" style="margin-bottom:22px; padding-left:6px;" onclick="switchAppTab('cabinet')"><div class="brand-logo"><svg width="24" height="24" viewBox="0 0 100 100"><polygon points="15,40 55,15 88,15 50,45 26,45" fill="#6370f7"/><polygon points="85,60 45,85 12,85 50,55 74,55" fill="#8b5cf6"/><polygon points="22,50 78,50 73,54 27,54" fill="#fff"/></svg></div><span>SkinGlide</span><span style="font-size:10px; background:var(--accent); color:#fff; padding:1px 6px; border-radius:99px; margin-left:4px;">BETA</span></div>
+      <div id="nav-cabinet" class="menu-item active" onclick="switchAppTab('cabinet')"><span class="menu-left"><i data-lucide="user"></i> Личный кабинет</span></div>
+      <div id="nav-profile" class="menu-item" onclick="switchAppTab('profile')"><span class="menu-left"><i data-lucide="shield"></i> Профиль</span></div>
+      <div id="nav-inv" class="menu-item" onclick="switchAppTab('inv')"><span class="menu-left"><i data-lucide="backpack"></i> Инвентарь</span></div>
+      <div id="nav-cfg" class="menu-item" onclick="switchAppTab('cfg')"><span class="menu-left"><i data-lucide="folder-kanban"></i> Коллекции (CFG)</span></div>
+      <div id="nav-prem" class="menu-item locked-tab" onclick="switchAppTab('prem')"><span class="menu-left"><i data-lucide="crown"></i> Премиум</span><span id="prem-nav-lock"><i data-lucide="lock"></i></span></div>
+      <div id="nav-sub" class="menu-item" onclick="switchAppTab('sub')"><span class="menu-left"><i data-lucide="credit-card"></i> Подписка</span></div>
+      <div id="nav-upd" class="menu-item" onclick="switchAppTab('upd')"><span class="menu-left"><i data-lucide="trending-up"></i> Обновления</span></div>
+    </div>
+    <div><button class="btn btn-danger" style="width:100%;" onclick="logoutUser()"><i data-lucide="log-out"></i> Выйти</button></div>
+  </aside>
+  <main class="main-area">
+    <div class="topbar">
+      <div style="display:flex; align-items:center; gap:14px;"><strong id="page-title" style="font-size:18px;">Личный кабинет</strong><span id="slots-counter" class="slot-badge"><i data-lucide="layers"></i> 0 из 25</span><span id="launcher-link-badge" class="slot-badge hidden" style="color:#34d399; background:rgba(16,185,129,0.15);"><i data-lucide="link"></i> Лаунчер привязан</span></div>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <button class="btn hidden" id="palette-btn-app" onclick="togglePalette(event)" title="Палитра"><i data-lucide="palette"></i></button>
+        <button class="btn" onclick="toggleTheme()" id="theme-toggle-2"><i data-lucide="sun"></i></button>
+        <div class="user-pill" onclick="toggleUserDropdown(event)"><div id="top-avatar-box" class="avatar-circle">U</div><span id="top-nick">User</span><i data-lucide="chevron-down" style="width:14px; height:14px;"></i></div>
+      </div>
+      <div id="user-dropdown" class="user-dropdown hidden"><button class="drop-btn" onclick="openAccountModal()"><i data-lucide="settings"></i> Настройки</button><button class="drop-btn danger" onclick="logoutUser()"><i data-lucide="log-out"></i> Выйти из аккаунта</button></div>
+    </div>
+
+    <div id="tab-cabinet">
+      <div class="card-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div style="display:flex; align-items:center; gap:14px;"><div id="cab-avatar-box" class="avatar-circle" style="width:52px; height:52px; font-size:20px; cursor:pointer;" onclick="openAccountModal()">U</div><div><div style="font-size:12px; color:var(--sub);">Логин</div><div id="cab-nick" style="font-size:19px; font-weight:800;">User</div></div></div>
+        <div><div style="font-size:12px; color:var(--sub);">E-mail</div><div id="cab-email" style="font-size:14.5px; font-weight:700;">user@mail.com</div></div>
+        <div><div style="font-size:12px; color:var(--sub);">Подписка</div><div id="cab-sub-status" style="font-size:14.5px; font-weight:800; color:#f87171;">Отсутствует</div></div>
+        <button class="btn" onclick="openAccountModal()"><i data-lucide="sliders-horizontal"></i> Настройки</button>
+      </div>
+      <div class="grid-3">
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="key-round"></i> Ключ подписки</h3><p style="font-size:13px; color:var(--sub); margin-bottom:10px;">Активируйте ключ Бета-тест+.</p><input id="key-input" class="input" type="text" placeholder="SG-BETA-XXXX-XXXX" style="margin-bottom:10px;"><button class="btn btn-primary" style="width:100%;" onclick="activateKey()">Активировать</button></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="snowflake"></i> Заморозка</h3><p id="freeze-desc" style="font-size:13px; color:var(--sub); margin-bottom:10px;">Поставьте подписку на паузу.</p><button id="freeze-btn" class="btn" style="width:100%;" onclick="toggleFreezeSub()">Заморозить</button></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="monitor"></i> Сброс HWID</h3><p style="font-size:13px; color:var(--sub); margin-bottom:10px;">Сбросьте привязку к ПК.</p><button class="btn" style="width:100%;" onclick="showToast('HWID сброшен')">Сбросить</button></div>
+      </div>
+    </div>
+
+    <div id="tab-profile" class="hidden">
+      <div class="profile-banner" id="profile-banner">
+        <img id="profile-banner-img" class="hidden" alt="">
+        <div class="info">
+          <div class="profile-avatar-lg" id="profile-big-avatar">U</div>
+          <div>
+            <div style="font-size:22px; font-weight:900;" id="profile-big-nick">User</div>
+            <div style="font-size:13px; opacity:0.9;" id="profile-big-status"><span class="status-dot" style="background:#34d399;"></span>В сети</div>
+          </div>
+        </div>
+        <label class="btn" style="position:absolute; top:14px; right:14px; z-index:3; cursor:pointer; font-size:12px;"><i data-lucide="image"></i> Баннер<input id="profile-banner-input" type="file" accept="image/*" style="display:none;" onchange="uploadProfileBanner(event)"></label>
+      </div>
+      <div class="grid-2">
+        <div class="card-panel">
+          <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="edit-3"></i> Описание профиля</h3>
+          <textarea id="profile-bio-input" class="input" rows="4" placeholder="Расскажите о себе..." style="resize:vertical;"></textarea>
+          <button class="btn btn-primary" style="width:100%; margin-top:8px;" onclick="saveProfileBio()">Сохранить</button>
+        </div>
+        <div class="card-panel">
+          <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="activity"></i> Статус</h3>
+          <select id="profile-status-select" class="input" onchange="saveProfileStatus()">
+            <option value="online">🟢 В сети</option>
+            <option value="idle">🟡 Отошёл</option>
+            <option value="dnd">🔴 Не беспокоить</option>
+            <option value="offline">⚫ Невидимка</option>
+          </select>
+          <h3 style="font-size:16px; margin:16px 0 10px;"><i data-lucide="map"></i> Любимая карта</h3>
+          <select id="profile-map-select" class="input" onchange="saveProfileMap()">
+            <option value="">— Не выбрано —</option>
+            <option value="de_dust2">de_dust2</option>
+            <option value="de_mirage">de_mirage</option>
+            <option value="de_inferno">de_inferno</option>
+            <option value="de_nuke">de_nuke</option>
+            <option value="de_overpass">de_overpass</option>
+            <option value="de_ancient">de_ancient</option>
+            <option value="de_anubis">de_anubis</option>
+            <option value="de_vertigo">de_vertigo</option>
+          </select>
+        </div>
+      </div>
+      <div class="card-panel">
+        <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="eye"></i> Публичность профиля</h3>
+        <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px;"><input id="profile-public-chk" type="checkbox" onchange="saveProfilePublic()" style="width:18px;height:18px;"> Разрешить другим видеть мой профиль</label>
+      </div>
+    </div>
+
+    <div id="tab-prem" class="hidden">
+      <div class="card-panel" style="border-color:var(--accent); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div><span class="pill"><i data-lucide="crown"></i> ЭЛИТНЫЙ ДОСТУП БЕТА-ТЕСТ+</span><h2 style="font-size:22px; margin-bottom:4px;">Премиум-панель</h2><p style="font-size:13.5px; color:var(--sub);">Всё для кастомизации.</p></div>
+        <div style="text-align:right; background:var(--card); padding:12px 18px; border-radius:14px; border:1px solid var(--border);"><div style="font-size:11.5px; color:var(--sub); font-weight:700;">Оценка инвентаря</div><div id="prem-inv-value" style="font-size:22px; font-weight:900; color:#34d399;">$0</div></div>
+      </div>
+
+      <div class="card-panel" style="border-color:rgba(139,92,246,0.5);">
+        <h3 style="font-size:16px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><i data-lucide="image"></i> Свой фон + фильтры</h3>
+        <div id="bg-preview-wrap" class="hidden" style="margin-bottom:10px;"><img id="bg-preview" style="max-width:100%; max-height:120px; border-radius:10px; border:1px solid var(--border);"></div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+          <label class="btn btn-primary" style="cursor:pointer;"><i data-lucide="upload"></i> Загрузить фон<input id="bg-upload-input" type="file" accept="image/*" style="display:none;" onchange="uploadBg(event)"></label>
+          <button class="btn btn-danger" onclick="resetBg()"><i data-lucide="trash-2"></i> Сбросить</button>
+          <button class="btn" onclick="resetBgFilters()">Сбросить фильтры</button>
+        </div>
+        <h4 style="font-size:13px; color:var(--sub); margin-bottom:8px;">Фильтры фона</h4>
+        <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:10px;">
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Размытие (<span id="lbl-bg-blur">0</span>px)</label><input id="bg-blur-range" type="range" min="0" max="20" step="1" value="0" class="input" oninput="updateBgFilter('blur', this.value)"></div>
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Яркость (<span id="lbl-bg-bright">1.00</span>)</label><input id="bg-bright-range" type="range" min="0.3" max="1.5" step="0.05" value="1" class="input" oninput="updateBgFilter('brightness', this.value)"></div>
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Насыщенность (<span id="lbl-bg-sat">1.00</span>)</label><input id="bg-sat-range" type="range" min="0.3" max="2" step="0.05" value="1" class="input" oninput="updateBgFilter('saturate', this.value)"></div>
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Прозрачность (<span id="lbl-bg-op">1.00</span>)</label><input id="bg-op-range" type="range" min="0.1" max="1" step="0.05" value="1" class="input" oninput="updateBgFilter('opacity', this.value)"></div>
+          <div style="grid-column:1/-1;"><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Затемнение оверлея (<span id="lbl-bg-ov">0.55</span>)</label><input id="bg-ov-range" type="range" min="0" max="0.9" step="0.05" value="0.55" class="input" oninput="updateBgFilter('overlay', this.value)"></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h3 style="font-size:16px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><i data-lucide="sliders"></i> Фильтры карточек скинов</h3>
+        <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:10px;">
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Blur (<span id="lbl-c-blur">0</span>px)</label><input id="c-blur-range" type="range" min="0" max="5" step="0.5" value="0" class="input" oninput="updateCardFilter('blur', this.value)"></div>
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Brightness (<span id="lbl-c-br">1.00</span>)</label><input id="c-br-range" type="range" min="0.3" max="1.5" step="0.05" value="1" class="input" oninput="updateCardFilter('brightness', this.value)"></div>
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Hue (<span id="lbl-c-hue">0</span>°)</label><input id="c-hue-range" type="range" min="0" max="360" step="1" value="0" class="input" oninput="updateCardFilter('hue', this.value)"></div>
+          <div><label style="font-size:11.5px;color:var(--sub);font-weight:700;">Grayscale (<span id="lbl-c-gr">0</span>%)</label><input id="c-gr-range" type="range" min="0" max="1" step="0.05" value="0" class="input" oninput="updateCardFilter('grayscale', this.value)"></div>
+        </div>
+      </div>
+
+      <div class="card-panel">
+        <h3 style="font-size:16px; margin-bottom:6px; display:flex; align-items:center; gap:8px;"><i data-lucide="palette"></i> Палитра интерфейса</h3>
+        <p style="font-size:13px; color:var(--sub); margin-bottom:12px;">Стандартные + свои цвета + HEX-выбор.</p>
+        <div class="swatch-grid" id="swatch-grid-prem" style="max-width:340px; margin-bottom:12px;"></div>
+        <div style="display:flex; gap:8px;">
+          <input type="color" id="custom-color-input-prem" value="#6366f1" style="width:50px;height:40px;border:none;background:transparent;cursor:pointer;border-radius:8px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="applyCustomColorFrom('prem')">Применить</button>
+          <button class="btn" style="flex:1;" onclick="saveMyColorFrom('prem')">+ В мои цвета</button>
+        </div>
+      </div>
+
+      <div class="card-panel" style="border-color:rgba(245,158,11,0.6); background:linear-gradient(135deg, rgba(245,158,11,0.05), rgba(139,92,246,0.05));">
+        <h3 style="font-size:16px; margin-bottom:14px; display:flex; align-items:center; gap:8px;"><i data-lucide="sparkles" style="color:#f59e0b;"></i> Эффекты</h3>
+        <div class="grid-3">
+          <div class="prem-tool"><h4><i data-lucide="party-popper"></i> Конфетти</h4><p>При клике на скин.</p><button class="btn btn-primary" style="width:100%;" onclick="toggleEffect('confetti')">Включить</button></div>
+          <div class="prem-tool"><h4><i data-lucide="zap"></i> Неон</h4><p>Пульсация карточек.</p><button class="btn btn-primary" style="width:100%;" onclick="toggleEffect('neon')">Включить</button></div>
+          <div class="prem-tool"><h4><i data-lucide="crown"></i> Золото</h4><p>Золотая рамка.</p><button class="btn btn-primary" style="width:100%;" onclick="toggleEffect('gold')">Включить</button></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="zap"></i> Глобальный тюнинг</h3><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><button class="btn btn-primary" onclick="premApplyAllStatTrak()">StatTrak™ всем</button><button class="btn" onclick="premApplyAllFactoryNew()">Всем FN</button><button class="btn" onclick="premRandomizeSeeds()">Рандом Seed</button><button class="btn" onclick="premApplyAllTag()">Общий NameTag</button></div></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="shield-check"></i> Команды CT/T</h3><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><button class="btn btn-primary" onclick="premAutoSplitTeams()">Авто CT/T</button><button class="btn" onclick="premApplyAllStickers('Titan (Holo) | Katowice 2014')">4x Titan</button><button class="btn" onclick="premAllCT()">Все CT</button><button class="btn" onclick="premAllT()">Все T</button></div></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="copy"></i> Дубли и очистка</h3><div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px;"><input id="bulk-count-input" class="input" type="number" min="1" max="50" value="5" style="width:90px;"><button class="btn btn-primary" onclick="bulkDuplicateLast()">Размножить</button><button class="btn" onclick="premRemoveDuplicates()">Удалить дубли</button><button class="btn" onclick="premCheckIntegrity()">Проверить целостность</button></div></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="wrench"></i> Генераторы</h3><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><button class="btn" onclick="premAddRandomSkin()">Случайный</button><button class="btn" onclick="premLoadTop5()">Топ-5</button><button class="btn" onclick="premLoadAllKnives()">Все ножи</button><button class="btn" onclick="premLoadAllGloves()">Все перчатки</button><button class="btn" onclick="premLoadRandomByRarity()">По редкости</button></div></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="save"></i> Снапшоты</h3><div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;"><button class="btn btn-primary" onclick="saveSnapshot()">Сохранить снапшот</button><button class="btn" onclick="loadLastSnapshot()">Восстановить</button></div></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="keyboard"></i> Горячие клавиши</h3><p style="font-size:11.5px;color:var(--sub);margin-bottom:8px;">T — тема, P — палитра, I — инвентарь, ESC — закрыть</p><button id="hotkeys-btn" class="btn btn-primary" style="width:100%;" onclick="toggleHotkeys()">Включить</button></div>
+        <div class="card-panel"><h3 style="font-size:16px; margin-bottom:6px;"><i data-lucide="bar-chart-3"></i> Статистика</h3><div id="stats-display" style="font-size:12.5px; color:var(--sub); line-height:1.8; margin-top:6px;">—</div></div>
+      </div>
+    </div>
+
+    <div id="tab-inv" class="hidden">
+      <div id="inv-mode-my">
+        <div class="toolbar" style="justify-content:space-between;">
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="openCatalogWeapons()"><i data-lucide="plus"></i> Добавить предмет</button>
+            <button class="btn" onclick="saveCurrentToCfg()"><i data-lucide="save"></i> Сохранить в CFG</button>
+          </div>
+          <button id="btn-clear-inv" class="btn btn-danger hidden" onclick="clearAllInventory()"><i data-lucide="trash-2"></i> Очистить инвентарь</button>
+        </div>
+        <div id="my-inv-empty" class="card-panel" style="text-align:center; padding:46px 20px;"><div style="display:flex; justify-content:center; margin-bottom:12px; color:var(--accent);"><i data-lucide="backpack" style="width:38px; height:38px;"></i></div><h3 style="margin-bottom:8px; font-size:18px;">Инвентарь пуст</h3><p style="color:var(--sub); font-size:14px; margin-bottom:16px;">Нажмите «Добавить предмет».</p><button class="btn btn-primary" onclick="openCatalogWeapons()"><i data-lucide="plus"></i> Открыть каталог</button></div>
+        <div id="my-inv-grid" class="weapons-grid"></div>
+      </div>
+      <div id="inv-mode-weapons" class="hidden">
+        <div class="toolbar" style="justify-content:space-between;"><div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;"><button class="btn" onclick="showMyInventory()"><i data-lucide="arrow-left"></i> Назад</button><select id="cat-filter" class="btn" onchange="renderWeaponsGrid()"><option value="all">Все</option><option value="pistols">Пистолеты</option><option value="rifles">Винтовки</option><option value="snipers">Снайперские</option><option value="smg">ПП</option><option value="heavy">Тяжелое</option><option value="knives">Ножи (★)</option><option value="gloves">Перчатки (★)</option><option value="agents">Агенты</option><option value="extra">Дополнительно</option></select><input id="weapon-search" class="input" style="max-width:240px;" placeholder="Поиск..." oninput="renderWeaponsGrid()"></div><span id="cat-total-lbl" class="slot-badge">0 мод.</span></div>
+        <div id="weapons-grid" class="weapons-grid"></div>
+      </div>
+      <div id="inv-mode-skins" class="hidden">
+        <div class="toolbar" style="justify-content:space-between;"><div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;"><button class="btn" onclick="openCatalogWeapons()"><i data-lucide="arrow-left"></i> Назад</button><strong id="selected-weapon-title" style="font-size:17px; margin:0 6px;">Desert Eagle</strong><select id="rarity-filter" class="btn" onchange="resetSkinsPage()"><option value="all">Все редкости</option><option value="Контрабанда">Контрабанда</option><option value="Тайное">Тайное</option><option value="Засекреченное">Засекреченное</option><option value="Запрещённое">Запрещённое</option><option value="Армейское">Армейское</option><option value="Промышленное">Промышленное</option><option value="Ширпотреб">Ширпотреб</option></select><input id="skin-search" class="input" style="max-width:230px;" placeholder="Поиск..." oninput="resetSkinsPage()"></div><span id="skins-found-lbl" class="slot-badge">0 шт.</span></div>
+        <div id="skins-grid" class="weapons-grid"></div>
+        <div id="skins-more-wrap" style="text-align:center; margin-top:18px;" class="hidden"><button class="btn btn-primary" onclick="loadMoreSkins()"><i data-lucide="chevrons-down"></i> Показать ещё</button></div>
+      </div>
+    </div>
+
+    <div id="tab-cfg" class="hidden"><div class="card-panel" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;"><div><h3 style="font-size:17px;">Коллекции (CFG)</h3></div><button class="btn btn-primary" onclick="saveCurrentToCfg()"><i data-lucide="plus"></i> Создать CFG</button></div><div id="cfg-list" class="grid-3"></div></div>
+
+    <div id="tab-sub" class="hidden"><div class="card-panel"><span class="pill"><i data-lucide="sparkles"></i> БЕТА-ТЕСТ+</span><h2 style="margin-bottom:10px; font-size:23px;">Подписка Бета-тест+</h2><ul style="list-style:none; font-size:14px; line-height:2.1; margin-bottom:18px;"><li>• Свой цвет + «Мои цвета»</li><li>• Свой фон + фильтры (blur, brightness, saturate, opacity)</li><li>• Фильтры карточек скинов</li><li>• 20+ премиум-инструментов</li><li>• Горячие клавиши</li><li>• Баннер профиля и bio</li></ul><div style="background:var(--card); border:1px solid var(--border); border-radius:15px; padding:16px;"><div style="font-size:12px; color:var(--sub); margin-bottom:6px;">Генератор ключа</div><div id="gen-key-display" style="font-size:19px; font-weight:900; font-family:monospace; margin-bottom:12px; color:var(--accent);">—</div><div style="display:flex; gap:10px; flex-wrap:wrap;"><button class="btn btn-primary" onclick="generateBetaKey()"><i data-lucide="dices"></i> Сгенерировать</button><button class="btn" onclick="copyGeneratedKey()"><i data-lucide="copy"></i> В кабинет</button></div></div></div></div>
+
+    <div id="tab-upd" class="hidden"><div class="card-panel"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><strong style="font-size:16px;">v14.1.0 — Медленная смена картинок (5 сек)</strong></div><ul style="padding-left:20px; font-size:14px; line-height:1.9; color:var(--sub);"><li>Интервал смены картинок в каталоге увеличен до 5 секунд.</li><li>Плавная кросс-фейд анимация (600 мс).</li><li>Своя палитра с HEX + «Мои цвета».</li><li>Фильтры фона и карточек.</li><li>20+ премиум-функций.</li></ul></div></div>
+  </main>
+</div>
+
+<div id="account-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAccountModal()">
+  <div class="modal-box" style="max-width:420px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+      <h3 style="font-size:17px;"><i data-lucide="settings"></i> Настройки</h3>
+      <button class="btn" onclick="closeAccountModal()"><i data-lucide="x"></i></button>
+    </div>
+    <div class="form-row"><label>Никнейм</label><input id="acc-new-nick" class="input" type="text"></div>
+    <div class="form-row"><label>E-mail</label><input id="acc-new-email" class="input" type="email"></div>
+    <div class="form-row">
+      <label>Аватарка</label>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:10px;">
+        <div id="acc-current-avatar" class="avatar-circle" style="width:48px; height:48px; font-size:20px;">U</div>
+        <div style="flex:1;"><label class="btn" style="width:100%; cursor:pointer; font-size:12px;"><i data-lucide="upload"></i> Загрузить<input id="acc-avatar-file" type="file" accept="image/*" style="display:none;" onchange="previewAvatarUpload(event)"></label></div>
+      </div>
+      <div class="avatar-grid" id="avatar-grid">
+        <div class="avatar-option" onclick="selectBaseAvatar(this)" data-avatar="https://api.dicebear.com/7.x/bottts/svg?seed=CT"><img src="https://api.dicebear.com/7.x/bottts/svg?seed=CT" alt=""></div>
+        <div class="avatar-option" onclick="selectBaseAvatar(this)" data-avatar="https://api.dicebear.com/7.x/avataaars/svg?seed=Terrorist"><img src="https://api.dicebear.com/7.x/avataaars/svg?seed=Terrorist" alt=""></div>
+        <div class="avatar-option" onclick="selectBaseAvatar(this)" data-avatar="https://api.dicebear.com/7.x/adventurer/svg?seed=Knife"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Knife" alt=""></div>
+        <div class="avatar-option" onclick="selectBaseAvatar(this)" data-avatar="https://api.dicebear.com/7.x/identicon/svg?seed=CS2"><img src="https://api.dicebear.com/7.x/identicon/svg?seed=CS2" alt=""></div>
+        <div class="avatar-option" onclick="selectBaseAvatar(this)" data-avatar="https://api.dicebear.com/7.x/initials/svg?seed=AK47&backgroundColor=ff5733"><img src="https://api.dicebear.com/7.x/initials/svg?seed=AK47&backgroundColor=ff5733" alt=""></div>
+        <div class="avatar-option" onclick="selectBaseAvatar(this)" data-avatar="https://api.dicebear.com/7.x/pixel-art/svg?seed=Doppler"><img src="https://api.dicebear.com/7.x/pixel-art/svg?seed=Doppler" alt=""></div>
+      </div>
+    </div>
+    <div style="display:flex; gap:10px; margin-top:16px;">
+      <button class="btn btn-danger" style="flex:1;" onclick="clearAllInventory()">Очистить</button>
+      <button class="btn btn-primary" style="flex:1;" onclick="saveAccountSettings()">Сохранить</button>
+    </div>
+  </div>
+</div>
+
+<div id="skin-modal" class="modal-backdrop hidden"><div class="modal-box"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;"><div><div id="m-weapon" style="font-size:12px; color:var(--sub);">Weapon</div><h3 id="m-skin" style="font-size:19px;">Skin</h3></div><button class="btn" onclick="closeSkinModal()"><i data-lucide="x"></i></button></div><div class="preview-stage"><img id="m-img" src="" alt=""></div><div id="modal-params"><div class="form-row"><label>Float: <span id="m-float-lbl">FN • 0.01</span></label><input id="m-float" class="input" type="range" min="0" max="1" step="0.01" value="0.01" oninput="updateFloatLabel(this.value)"></div><div class="form-row"><label>Seed</label><input id="m-seed" class="input" type="number" min="1" max="1000" value="1"></div><div id="prem-skin-fields"><div class="form-row"><label>Команда</label><select id="m-team" class="input"><option value="BOTH">CT и T</option><option value="CT">Только CT</option><option value="T">Только T</option></select></div><div class="form-row"><label>Наклейка</label><select id="m-sticker" class="input"><option value="">Без наклеек</option><option value="Titan (Holo) | Katowice 2014">4x Titan</option><option value="iBUYPOWER (Holo) | Katowice 2014">4x iBP</option></select></div><div class="form-row"><label style="display:flex; align-items:center; gap:8px;"><input id="m-stattrak" type="checkbox"> StatTrak™</label></div></div></div><div id="modal-crate-params" class="hidden"><div class="form-row"><label>Ключ</label><select id="m-crate-key" class="input"><option value="Нет ключа">Без ключа</option><option value="Стандартный ключ">Стандартный ключ</option><option value="Призматический ключ">Призматический ключ</option></select></div><div class="form-row"><label>Количество (1-20)</label><input id="m-crate-count" class="input" type="number" min="1" max="20" value="1"></div></div><div style="display:flex; gap:10px; margin-top:16px;"><button class="btn" style="flex:1;" onclick="closeSkinModal()">Отмена</button><button id="m-confirm-btn" class="btn btn-primary" style="flex:1;" onclick="confirmAddSkin()">Добавить</button></div></div></div>
+
+<script>
+const WORKER_BASE = "https://skinglide.redixtumba.workers.dev";
+const API_BASE = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/";
+const GOOGLE_CLIENT_ID = "614556959690-hp5bn7b989sab75fmtd4hmkehqaefvv.apps.googleusercontent.com";
+const ACCENTS = ["default", "emerald", "ruby", "gold", "blue", "pink", "orange", "teal"];
+const MY_COLORS_KEY = "skinglide_my_colors";
+const SNAPSHOTS_KEY = "skinglide_snapshots";
+
+async function fetchJson(file) { try { const r = await fetch(API_BASE + file); if (r.ok) return await r.json(); } catch (e) {} return []; }
+function makeArtSvg(title, sub, c1, c2) { return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140" viewBox="0 0 220 140"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="12" y="16" width="196" height="108" rx="18" fill="url(#g)" fill-opacity="0.22" stroke="${c1}" stroke-width="2"/><text x="110" y="42" font-family="Segoe UI,sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">${(title||"CS2").slice(0,18)}</text><text x="110" y="114" font-family="Segoe UI,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">${(sub||"").slice(0,22)}</text></svg>`); }
+
+const RARITY_STYLES = { "Контрабанда": "linear-gradient(180deg, #b45309, #78350f)", "Тайное": "linear-gradient(180deg, #dc2626, #7f1d1d)", "Засекреченное": "linear-gradient(180deg, #c026d3, #701a75)", "Запрещённое": "linear-gradient(180deg, #7c3aed, #4c1d95)", "Армейское": "linear-gradient(180deg, #2563eb, #1e3a8a)", "Промышленное": "linear-gradient(180deg, #0284c7, #0c4a6e)", "Ширпотреб": "linear-gradient(180deg, #64748b, #334155)" };
+const EN_TO_RU_RARITY = { "Contraband": "Контрабанда", "Covert": "Тайное", "Extraordinary": "Тайное", "Master": "Тайное", "Superior": "Засекреченное", "Exceptional": "Запрещённое", "Distinguished": "Армейское", "Classified": "Засекреченное", "Restricted": "Запрещённое", "Mil-Spec Grade": "Армейское", "Industrial Grade": "Промышленное", "Consumer Grade": "Ширпотреб" };
+const RARITY_PRICES = { "Контрабанда": 6500, "Тайное": 1450, "Засекреченное": 280, "Запрещённое": 85, "Армейское": 18, "Промышленное": 6, "Ширпотреб": 2 };
+
+const CATALOG_ITEMS = [
+  { id: "Agents CT", defindex: 4619, ru: "Агенты CT", cat: "agents", type: "agent_ct", betaOnly: true },
+  { id: "Agents T", defindex: 4727, ru: "Агенты T", cat: "agents", type: "agent_t", betaOnly: true },
+  { id: "Stickers", defindex: 1209, ru: "Наклейки", cat: "extra", type: "stickers", betaOnly: true },
+  { id: "Keychains", defindex: 1355, ru: "Брелоки", cat: "extra", type: "keychains", betaOnly: true },
+  { id: "Crates", defindex: 4001, ru: "Кейсы", cat: "extra", type: "crates", betaOnly: true },
+  { id: "Patches", defindex: 4609, ru: "Нашивки", cat: "extra", type: "patches", betaOnly: true },
+  { id: "Graffiti", defindex: 1348, ru: "Графити", cat: "extra", type: "graffiti", betaOnly: true },
+  { id: "Music Kits", defindex: 1314, ru: "Музыка", cat: "extra", type: "music", betaOnly: true },
+  { id: "Collectibles", defindex: 874, ru: "Медали", cat: "extra", type: "collectibles", betaOnly: true }
+];
+
+let dbSkins = [], dbBaseWeapons = new Map(), dbExtras = { agent_ct: [], agent_t: [], crates: [], stickers: [], keychains: [], patches: [], collectibles: [], graffiti: [], music: [] };
+
+function getRealItemsForCatalog(catItem) {
+  if (!catItem) return [];
+  if (catItem.type === "weapon") {
+    const list = dbSkins.filter(s => s.weapon.toLowerCase() === catItem.id.toLowerCase());
+    if (list.length) return list;
+    return [{ weapon: catItem.id, skin: "Standard / Vanilla", paint_index: 0, rarity: "Тайное", img: dbBaseWeapons.get(catItem.id.toLowerCase()) || makeArtSvg(catItem.id, "CS2 Skin", "#6366f1", "#312e81") }];
+  }
+  return dbExtras[catItem.type] || [];
+}
+function getPreviewForCatalogItem(item) { const key = item.id.toLowerCase(); if (dbBaseWeapons.has(key)) return dbBaseWeapons.get(key); const items = getRealItemsForCatalog(item); if (items.length && items[0].img) return items[0].img; return makeArtSvg(item.id, "CS2 Item", "#6366f1", "#312e81"); }
+
+async function fetchOfficialDatabases() {
+  const bwList = await fetchJson("base_weapons.json");
+  if (Array.isArray(bwList)) bwList.forEach(w => { if (w?.name && w?.image) dbBaseWeapons.set(w.name.replace(/^★\s*/, "").trim().toLowerCase(), w.image); });
+  const skList = await fetchJson("skins.json");
+  if (Array.isArray(skList) && skList.length > 0) {
+    const parsed = [], uniqueWeapons = new Set();
+    for (const item of skList) {
+      if (!item || !item.image) continue;
+      let rawW = "", rawS = "";
+      if (item.weapon?.name) { rawW = item.weapon.name.replace(/^★\s*/, "").trim(); rawS = item.pattern?.name?.trim() || item.name?.replace(/^★\s*/, "").trim() || "Skin"; }
+      else if (item.name?.includes("|")) { const p = item.name.split("|"); rawW = (p[0] || "").replace(/^★\s*/, "").trim(); rawS = (p[1] || "").trim(); }
+      else continue;
+      const enRar = item.rarity?.name || "Covert";
+      parsed.push({ weapon: rawW, skin: rawS, paint_index: parseInt(item.paint_index, 10) || (parsed.length + 1), rarity: EN_TO_RU_RARITY[enRar] || "Тайное", img: item.image });
+      uniqueWeapons.add(rawW);
+      if (!dbBaseWeapons.has(rawW.toLowerCase())) dbBaseWeapons.set(rawW.toLowerCase(), item.image);
+    }
+    dbSkins = parsed;
+    uniqueWeapons.forEach(wName => {
+      if (!CATALOG_ITEMS.find(x => x.id.toLowerCase() === wName.toLowerCase())) {
+        let cat = "rifles"; const lower = wName.toLowerCase();
+        if (lower.includes("knife") || lower.includes("karambit") || lower.includes("bayonet") || lower.includes("daggers")) cat = "knives";
+        else if (lower.includes("gloves") || lower.includes("wraps")) cat = "gloves";
+        else if (lower.includes("pistol") || lower.includes("deagle") || lower.includes("glock") || lower.includes("usp") || lower.includes("p250") || lower.includes("tec") || lower.includes("cz") || lower.includes("berettas") || lower.includes("revolver")) cat = "pistols";
+        else if (lower.includes("awp") || lower.includes("ssg") || lower.includes("scar") || lower.includes("g3sg1")) cat = "snipers";
+        else if (lower.includes("mac") || lower.includes("mp") || lower.includes("p90") || lower.includes("ump") || lower.includes("bizon")) cat = "smg";
+        else if (lower.includes("nova") || lower.includes("xm") || lower.includes("mag") || lower.includes("sawed") || lower.includes("m249") || lower.includes("negev")) cat = "heavy";
+        CATALOG_ITEMS.push({ id: wName, defindex: 0, ru: wName, cat: cat, type: "weapon" });
+      }
+    });
+  }
+  const agList = await fetchJson("agents.json");
+  if (Array.isArray(agList) && agList.length) {
+    const ct = [], tt = [];
+    agList.forEach((a, i) => { if (!a?.name || !a?.image) return; const ru = EN_TO_RU_RARITY[a.rarity?.name] || "Тайное"; const e = { weapon: a.team?.id === "counter-terrorists" ? "Агент CT" : "Агент T", skin: a.name, paint_index: 4600 + i, rarity: ru, img: a.image }; (a.team?.id === "counter-terrorists" ? ct : tt).push(e); });
+    dbExtras.agent_ct = ct; dbExtras.agent_t = tt;
+  }
+  const stList = await fetchJson("stickers.json");
+  if (Array.isArray(stList) && stList.length) dbExtras.stickers = stList.filter(x => x?.name && x?.image).map((x, i) => ({ weapon: "Наклейка", skin: x.name, paint_index: i + 1, rarity: EN_TO_RU_RARITY[x.rarity?.name] || "Засекреченное", img: x.image }));
+  const kcList = await fetchJson("keychains.json");
+  if (Array.isArray(kcList) && kcList.length) dbExtras.keychains = kcList.filter(x => x?.name && x?.image).map((x, i) => ({ weapon: "Брелок", skin: x.name, paint_index: i + 1, rarity: EN_TO_RU_RARITY[x.rarity?.name] || "Засекреченное", img: x.image }));
+  const crList = await fetchJson("crates.json");
+  if (Array.isArray(crList) && crList.length) dbExtras.crates = crList.filter(x => x?.name && x?.image).map((x, i) => ({ weapon: "Кейс", skin: x.name, paint_index: i + 1, rarity: EN_TO_RU_RARITY[x.rarity?.name] || "Засекреченное", img: x.image }));
+  const ptList = await fetchJson("patches.json");
+  if (Array.isArray(ptList) && ptList.length) dbExtras.patches = ptList.filter(x => x?.name && x?.image).map((x, i) => ({ weapon: "Нашивка", skin: x.name, paint_index: i + 1, rarity: EN_TO_RU_RARITY[x.rarity?.name] || "Засекреченное", img: x.image }));
+  const gfList = await fetchJson("graffiti.json");
+  if (Array.isArray(gfList) && gfList.length) dbExtras.graffiti = gfList.filter(x => x?.name && x?.image).map((x, i) => ({ weapon: "Граффити", skin: x.name, paint_index: i + 1, rarity: EN_TO_RU_RARITY[x.rarity?.name] || "Засекреченное", img: x.image }));
+  const mkList = await fetchJson("music_kits.json");
+  if (Array.isArray(mkList) && mkList.length) dbExtras.music = mkList.filter(x => x?.name && x?.image).map((x, i) => ({ weapon: "Музыка", skin: x.name, paint_index: i + 1, rarity: EN_TO_RU_RARITY[x.rarity?.name] || "Засекреченное", img: x.image }));
+  const clList = await fetchJson("collectibles.json");
+  if (Array.isArray(clList) && clList.length) dbExtras.collectibles = clList.filter(x => x?.name && x?.image).map((x, i) => ({ weapon: "Медаль", skin: x.name, paint_index: i + 1, rarity: EN_TO_RU_RARITY[x.rarity?.name] || "Засекреченное", img: x.image }));
+  if (typeof renderWeaponsGrid === "function") renderWeaponsGrid();
+  if (typeof renderMyInventory === "function") renderMyInventory();
+}
+
+let activeCatalogItem = null, modalSkinData = null, editingInvIndex = -1, authCurrentMode = "login", skinsPageLimit = 60;
+let carouselInterval = null;
+let tempAvatar = "";
+let activeEffects = { confetti: false, neon: false, gold: false };
+let appState = defaultAppState();
+let _saveDebounce = null;
+let hotkeysOn = false;
+
+function defaultAppState() {
+  return {
+    user: null, avatar: "", isBeta: false, isFrozen: false, days: 0, inv: [], cfgs: [], lastGenKey: "",
+    launcherLinked: false, autoSync: true, accentTheme: "default", customAccent: "",
+    customBg: "", bgFilters: { blur: 0, brightness: 1, saturate: 1, opacity: 1, overlay: 0.55 },
+    cardFilters: { blur: 0, brightness: 1, hue: 0, grayscale: 0 },
+    profile: { bio: "", status: "online", map: "", public: true, banner: "" }
+  };
+}
+function hasActiveBeta() { return Boolean(appState.isBeta && !appState.isFrozen); }
+function refreshIcons() { if (window.lucide?.createIcons) window.lucide.createIcons(); }
+
+function showToast(msg) {
+  const c = document.getElementById("toast-container"); if (!c) return;
+  const t = document.createElement("div"); t.className = "toast"; t.innerText = msg; c.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => { t.classList.remove("show"); setTimeout(() => t.remove(), 350); }, 2200);
+}
+
+function toggleTheme() {
+  document.body.classList.toggle("light");
+  const isLight = document.body.classList.contains("light");
+  const icon = isLight ? '<i data-lucide="moon"></i>' : '<i data-lucide="sun"></i>';
+  const t1 = document.getElementById("theme-toggle-1"); if (t1) t1.innerHTML = icon;
+  const t2 = document.getElementById("theme-toggle-2"); if (t2) t2.innerHTML = icon;
+  refreshIcons();
+}
+
+function applyAccent(name) {
+  ACCENTS.forEach(a => document.body.classList.remove("accent-" + a));
+  document.documentElement.style.removeProperty("--accent");
+  document.documentElement.style.removeProperty("--accent2");
+  if (name && name !== "default") document.body.classList.add("accent-" + name);
+  appState.accentTheme = name || "default";
+  appState.customAccent = "";
+  saveState(); updateSwatchSelection();
+}
+function applyCustomAccent(hex) {
+  ACCENTS.forEach(a => document.body.classList.remove("accent-" + a));
+  document.documentElement.style.setProperty("--accent", hex);
+  document.documentElement.style.setProperty("--accent2", shadeColor(hex, -20));
+  appState.accentTheme = "custom";
+  appState.customAccent = hex;
+  saveState(); updateSwatchSelection();
+}
+function shadeColor(hex, percent) {
+  const num = parseInt(hex.replace("#",""), 16);
+  let r = (num >> 16) + Math.round(255 * percent / 100);
+  let g = ((num >> 8) & 0x00FF) + Math.round(255 * percent / 100);
+  let b = (num & 0x0000FF) + Math.round(255 * percent / 100);
+  r = Math.max(0, Math.min(255, r)); g = Math.max(0, Math.min(255, g)); b = Math.max(0, Math.min(255, b));
+  return "#" + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+}
+function buildSwatches() {
+  const colors = [
+    { id: "default", c1: "#6366f1", c2: "#8b5cf6" }, { id: "emerald", c1: "#10b981", c2: "#059669" },
+    { id: "ruby", c1: "#f43f5e", c2: "#e11d48" }, { id: "gold", c1: "#f59e0b", c2: "#d97706" },
+    { id: "blue", c1: "#3b82f6", c2: "#2563eb" }, { id: "pink", c1: "#ec4899", c2: "#db2777" },
+    { id: "orange", c1: "#f97316", c2: "#ea580c" }, { id: "teal", c1: "#14b8a6", c2: "#0d9488" }
+  ];
+  const html = colors.map(c => `<div class="swatch" data-accent="${c.id}" style="background:linear-gradient(135deg, ${c.c1}, ${c.c2});" onclick="applyAccent('${c.id}')"></div>`).join("");
+  const g1 = document.getElementById("swatch-grid"); if (g1) g1.innerHTML = html;
+  const g2 = document.getElementById("swatch-grid-prem"); if (g2) g2.innerHTML = html;
+  updateSwatchSelection(); renderMyColors();
+}
+function renderMyColors() {
+  const grid = document.getElementById("my-colors-grid"); if (!grid) return;
+  const mine = JSON.parse(localStorage.getItem(MY_COLORS_KEY) || "[]");
+  document.getElementById("my-colors-count").innerText = "(" + mine.length + ")";
+  if (!mine.length) { grid.innerHTML = `<div style="grid-column:1/-1;font-size:11.5px;color:var(--sub);text-align:center;padding:8px;">Нет сохранённых цветов</div>`; return; }
+  grid.innerHTML = mine.map((hex, i) => `<div class="swatch swatch-mine" style="background:${hex};" onclick="applyCustomAccent('${hex}')" title="${hex}"><button class="del" onclick="event.stopPropagation(); removeMyColor(${i})">✕</button></div>`).join("");
+}
+function applyCustomColor() { const v = document.getElementById("custom-color-input")?.value; if (v) applyCustomAccent(v); }
+function saveMyColor() {
+  const v = document.getElementById("custom-color-input")?.value; if (!v) return;
+  const mine = JSON.parse(localStorage.getItem(MY_COLORS_KEY) || "[]");
+  if (mine.includes(v)) { showToast("Этот цвет уже сохранён"); return; }
+  if (mine.length >= 20) { showToast("Максимум 20"); return; }
+  mine.push(v); localStorage.setItem(MY_COLORS_KEY, JSON.stringify(mine)); renderMyColors(); showToast("Цвет сохранён");
+}
+function applyCustomColorFrom(who) { const id = who === "prem" ? "custom-color-input-prem" : "custom-color-input"; const v = document.getElementById(id)?.value; if (v) applyCustomAccent(v); }
+function saveMyColorFrom(who) {
+  const id = who === "prem" ? "custom-color-input-prem" : "custom-color-input";
+  const v = document.getElementById(id)?.value; if (!v) return;
+  const mine = JSON.parse(localStorage.getItem(MY_COLORS_KEY) || "[]");
+  if (mine.includes(v)) { showToast("Уже сохранён"); return; }
+  if (mine.length >= 20) { showToast("Максимум 20"); return; }
+  mine.push(v); localStorage.setItem(MY_COLORS_KEY, JSON.stringify(mine)); renderMyColors(); showToast("Сохранено");
+}
+function removeMyColor(i) { const mine = JSON.parse(localStorage.getItem(MY_COLORS_KEY) || "[]"); mine.splice(i, 1); localStorage.setItem(MY_COLORS_KEY, JSON.stringify(mine)); renderMyColors(); }
+function updateSwatchSelection() { document.querySelectorAll(".swatch").forEach(s => { if (s.dataset.accent) s.classList.toggle("selected", s.dataset.accent === (appState.accentTheme || "default")); }); }
+function togglePalette(e) {
+  if (e) e.stopPropagation();
+  if (!hasActiveBeta()) { showToast("Палитра доступна с подпиской"); return; }
+  document.getElementById("palette-panel")?.classList.toggle("hidden");
+}
+
+function applyBgFilters() {
+  const f = appState.bgFilters;
+  document.documentElement.style.setProperty("--bg-blur", f.blur + "px");
+  document.documentElement.style.setProperty("--bg-brightness", f.brightness);
+  document.documentElement.style.setProperty("--bg-saturate", f.saturate);
+  document.documentElement.style.setProperty("--bg-opacity", f.opacity);
+  document.documentElement.style.setProperty("--bg-overlay", f.overlay);
+  ["bg-blur-range","bg-bright-range","bg-sat-range","bg-op-range","bg-ov-range"].forEach((id, i) => {
+    const el = document.getElementById(id); if (!el) return;
+    const key = ["blur","brightness","saturate","opacity","overlay"][i];
+    el.value = f[key];
+    const lbl = document.getElementById(["lbl-bg-blur","lbl-bg-bright","lbl-bg-sat","lbl-bg-op","lbl-bg-ov"][i]);
+    if (lbl) lbl.innerText = key === "blur" ? f[key] : Number(f[key]).toFixed(2);
+  });
+}
+function updateBgFilter(key, val) { if (!hasActiveBeta()) return; appState.bgFilters[key] = Number(val); applyBgFilters(); saveState(); }
+function resetBgFilters() { appState.bgFilters = { blur: 0, brightness: 1, saturate: 1, opacity: 1, overlay: 0.55 }; applyBgFilters(); saveState(); showToast("Фильтры сброшены"); }
+function applyCardFilters() {
+  const f = appState.cardFilters;
+  document.documentElement.style.setProperty("--cards-blur", f.blur + "px");
+  document.documentElement.style.setProperty("--cards-brightness", f.brightness);
+  document.documentElement.style.setProperty("--cards-hue", f.hue + "deg");
+  document.documentElement.style.setProperty("--cards-grayscale", f.grayscale);
+  ["c-blur-range","c-br-range","c-hue-range","c-gr-range"].forEach((id, i) => {
+    const el = document.getElementById(id); if (!el) return;
+    const key = ["blur","brightness","hue","grayscale"][i];
+    el.value = f[key];
+    const lbl = document.getElementById(["lbl-c-blur","lbl-c-br","lbl-c-hue","lbl-c-gr"][i]);
+    if (lbl) lbl.innerText = key === "hue" ? f[key] : Number(f[key]).toFixed(2);
+  });
+}
+function updateCardFilter(key, val) { if (!hasActiveBeta()) return; appState.cardFilters[key] = Number(val); applyCardFilters(); saveState(); }
+
+function applyCustomBg(dataUrl) {
+  appState.customBg = dataUrl || "";
+  if (dataUrl) { document.documentElement.style.setProperty("--custom-bg", `url("${dataUrl}")`); document.body.classList.add("has-custom-bg"); }
+  else { document.documentElement.style.removeProperty("--custom-bg"); document.body.classList.remove("has-custom-bg"); }
+  saveState();
+}
+function uploadBg(e) {
+  const input = e.target; const file = input.files?.item(0); if (!file) return;
+  if (!hasActiveBeta()) { showToast("Фон доступен с подпиской"); input.value = ""; return; }
+  if (!file.type.startsWith("image/")) { showToast("Выберите изображение"); input.value = ""; return; }
+  if (file.size > 4 * 1024 * 1024) { showToast("Файл больше 4 МБ"); input.value = ""; return; }
+  showToast("Обработка...");
+  const reader = new FileReader();
+  reader.onerror = () => { showToast("Ошибка чтения"); input.value = ""; };
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onerror = () => { showToast("Не удалось открыть"); input.value = ""; };
+    img.onload = () => {
+      try {
+        const MAX_W = 1920; let w = img.width, h = img.height;
+        if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+        const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        const compressed = canvas.toDataURL("image/jpeg", 0.82);
+        const pw = document.getElementById("bg-preview-wrap"), pi = document.getElementById("bg-preview");
+        if (pw && pi) { pi.src = compressed; pw.classList.remove("hidden"); }
+        applyCustomBg(compressed); showToast("Фон установлен");
+      } catch (err) { showToast("Ошибка обработки"); }
+      input.value = "";
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+function resetBg() { if (!hasActiveBeta()) return; applyCustomBg(""); const pw = document.getElementById("bg-preview-wrap"); if (pw) pw.classList.add("hidden"); const input = document.getElementById("bg-upload-input"); if (input) input.value = ""; showToast("Фон сброшен"); }
+
+function showLanding() { document.getElementById("view-landing")?.classList.remove("hidden"); document.getElementById("view-auth")?.classList.add("hidden"); document.getElementById("view-app")?.classList.add("hidden"); refreshIcons(); }
+function openAuth(mode) { document.getElementById("view-landing")?.classList.add("hidden"); document.getElementById("view-auth")?.classList.remove("hidden"); document.getElementById("view-app")?.classList.add("hidden"); switchAuthTab(mode || "login"); refreshIcons(); }
+function showAuthStep(step) { document.getElementById("auth-step-1").classList.toggle("hidden", step !== 1); document.getElementById("auth-step-2").classList.toggle("hidden", step !== 2); }
+function switchAuthTab(mode) {
+  authCurrentMode = mode; const isLogin = (mode === "login");
+  document.getElementById("atab-login")?.classList.toggle("active", isLogin);
+  document.getElementById("atab-reg")?.classList.toggle("active", !isLogin);
+  const h = document.getElementById("auth-heading"); if (h) h.innerText = isLogin ? "Вход" : "Регистрация";
+  document.getElementById("auth-email-row")?.classList.toggle("hidden", isLogin);
+  const b = document.getElementById("auth-submit-btn"); if (b) { b.innerText = isLogin ? "Войти" : "Создать аккаунт"; b.disabled = false; }
+  document.getElementById("auth-error")?.classList.add("hidden"); showAuthStep(1); initGoogleButton();
+}
+function showAuthError(msg) { const el = document.getElementById("auth-error"); if (el) { el.innerText = msg; el.classList.remove("hidden"); } }
+
+function initGoogleButton() {
+  const wrap = document.getElementById("google-btn-wrap"); if (!wrap) return;
+  if (!window.google?.accounts?.id) { setTimeout(initGoogleButton, 400); return; }
+  wrap.innerHTML = "";
+  google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: handleGoogleLogin });
+  google.accounts.id.renderButton(wrap, { theme: "outline", size: "large", text: "signin_with", shape: "pill" });
+}
+async function handleGoogleLogin(response) {
+  try { const res = await fetch(WORKER_BASE + "/api/google-login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ credential: response.credential }) }); const data = await res.json(); if (!data.success) { showAuthError(data.error || "Ошибка"); return; } finishLogin(data.user); } catch (e) { showAuthError("Ошибка сервера"); }
+}
+function finishLogin(user) {
+  appState = defaultAppState(); document.body.className = ""; activeEffects = { confetti: false, neon: false, gold: false };
+  if (carouselInterval) { clearInterval(carouselInterval); carouselInterval = null; }
+  appState.user = { id: user.id, nick: user.nick, email: user.email };
+  appState.avatar = user.avatar || ""; appState.isBeta = Boolean(user.isBeta); appState.days = user.days || 0; appState.inv = user.inv || [];
+  localStorage.setItem("skinglide_session", String(user.id)); localStorage.setItem("skinglide_session_nick", user.nick);
+  saveState(); openApp(); notifyLauncherAfterLogin();
+}
+async function submitAuth() {
+  const nick = document.getElementById("auth-nick")?.value.trim() || ""; const email = document.getElementById("auth-email")?.value.trim() || ""; const pass = document.getElementById("auth-pass")?.value.trim() || "";
+  document.getElementById("auth-error")?.classList.add("hidden");
+  if (nick.length < 3) { showAuthError("Логин от 3 символов"); return; }
+  if (pass.length < 3) { showAuthError("Пароль от 3 символов"); return; }
+  if (authCurrentMode === "register" && (!email || !email.includes("@"))) { showAuthError("Введите E-mail"); return; }
+  const btn = document.getElementById("auth-submit-btn"); btn.disabled = true; btn.innerText = "Загрузка...";
+  try {
+    const endpoint = authCurrentMode === "register" ? "/api/register" : "/api/login";
+    const res = await fetch(WORKER_BASE + endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nick, email, pass }) });
+    const data = await res.json();
+    if (!data.success) { showAuthError(data.error || "Ошибка"); btn.disabled = false; btn.innerText = authCurrentMode === "login" ? "Войти" : "Создать аккаунт"; return; }
+    finishLogin(data.user);
+  } catch (e) { showAuthError("Ошибка сервера"); btn.disabled = false; btn.innerText = authCurrentMode === "login" ? "Войти" : "Создать аккаунт"; }
+}
+function verifyCode() { showAuthStep(1); }
+
+function logoutUser() {
+  saveState(); localStorage.removeItem("skinglide_session"); localStorage.removeItem("skinglide_session_nick");
+  appState = defaultAppState(); document.body.className = ""; activeEffects = { confetti: false, neon: false, gold: false };
+  if (carouselInterval) { clearInterval(carouselInterval); carouselInterval = null; }
+  document.documentElement.style.removeProperty("--custom-bg"); document.body.classList.remove("has-custom-bg");
+  showLanding();
+  const n = document.getElementById("auth-nick"); if (n) n.value = "";
+  const p = document.getElementById("auth-pass"); if (p) p.value = "";
+  const e = document.getElementById("auth-email"); if (e) e.value = "";
+  const b = document.getElementById("auth-submit-btn"); if (b) { b.disabled = false; b.innerText = "Войти в аккаунт"; }
+  switchAuthTab("login");
+}
+function toggleUserDropdown(e) { e.stopPropagation(); document.getElementById("user-dropdown")?.classList.toggle("hidden"); }
+window.addEventListener("click", (e) => {
+  document.getElementById("user-dropdown")?.classList.add("hidden");
+  const p = document.getElementById("palette-panel");
+  if (p && !p.contains(e.target) && !e.target.closest("#palette-btn-landing") && !e.target.closest("#palette-btn-app")) p.classList.add("hidden");
+});
+
+function renderProfileTab() {
+  const nick = appState.user?.nick || "User";
+  document.getElementById("profile-big-nick").innerText = nick;
+  const av = document.getElementById("profile-big-avatar");
+  if (appState.avatar) av.innerHTML = `<img src="${appState.avatar}" alt="">`; else av.innerText = nick.charAt(0).toUpperCase();
+  const banImg = document.getElementById("profile-banner-img");
+  if (appState.profile.banner) { banImg.src = appState.profile.banner; banImg.classList.remove("hidden"); } else banImg.classList.add("hidden");
+  document.getElementById("profile-bio-input").value = appState.profile.bio || "";
+  document.getElementById("profile-status-select").value = appState.profile.status || "online";
+  document.getElementById("profile-map-select").value = appState.profile.map || "";
+  document.getElementById("profile-public-chk").checked = appState.profile.public !== false;
+  const statusMap = { online: ["#34d399","В сети"], idle: ["#fbbf24","Отошёл"], dnd: ["#f87171","Не беспокоить"], offline: ["#64748b","Невидимка"] };
+  const [c, t] = statusMap[appState.profile.status] || statusMap.online;
+  document.getElementById("profile-big-status").innerHTML = `<span class="status-dot" style="background:${c};"></span>${t}`;
+}
+function saveProfileBio() { appState.profile.bio = document.getElementById("profile-bio-input").value; saveState(); showToast("Bio сохранено"); }
+function saveProfileStatus() { appState.profile.status = document.getElementById("profile-status-select").value; saveState(); renderProfileTab(); showToast("Статус обновлён"); }
+function saveProfileMap() { appState.profile.map = document.getElementById("profile-map-select").value; saveState(); showToast("Карта обновлена"); }
+function saveProfilePublic() { appState.profile.public = document.getElementById("profile-public-chk").checked; saveState(); showToast("Сохранено"); }
+function uploadProfileBanner(e) {
+  const file = e.target.files?.item(0); if (!file) return;
+  if (!hasActiveBeta()) { showToast("Баннер доступен с подпиской"); e.target.value = ""; return; }
+  if (!file.type.startsWith("image/")) { showToast("Изображение"); return; }
+  if (file.size > 3 * 1024 * 1024) { showToast("Файл больше 3 МБ"); return; }
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    const img = new Image();
+    img.onload = () => {
+      const MAX_W = 1600; let w = img.width, h = img.height;
+      if (w > MAX_W) { h = Math.round(h * (MAX_W / w)); w = MAX_W; }
+      const c = document.createElement("canvas"); c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      appState.profile.banner = c.toDataURL("image/jpeg", 0.85);
+      saveState(); renderProfileTab(); showToast("Баннер установлен");
+    };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function premApplyAllStatTrak() { if (!hasActiveBeta() || !appState.inv.length) return; appState.inv.forEach(i => i.stattrak = true); saveState(); updateDashboardUI(); showToast("StatTrak™ всем"); }
+function premApplyAllFactoryNew() { if (!hasActiveBeta() || !appState.inv.length) return; appState.inv.forEach(i => { i.wear = "FN"; i.float = "0.00"; }); saveState(); updateDashboardUI(); showToast("Все FN"); }
+function premRandomizeSeeds() { if (!hasActiveBeta() || !appState.inv.length) return; appState.inv.forEach(i => i.seed = Math.floor(Math.random() * 1000) + 1); saveState(); updateDashboardUI(); showToast("Seed рандом"); }
+function premApplyAllTag() { if (!hasActiveBeta() || !appState.inv.length) return; const tag = prompt("NameTag:", "SkinGlide VIP"); if (tag === null) return; appState.inv.forEach(i => i.tag = tag.trim()); saveState(); updateDashboardUI(); showToast("NameTag применён"); }
+function premAutoSplitTeams() { if (!hasActiveBeta() || !appState.inv.length) return; let t = true; appState.inv.forEach(i => { i.team = t ? "CT" : "T"; t = !t; }); saveState(); updateDashboardUI(); showToast("CT/T"); }
+function premAllCT() { if (!hasActiveBeta() || !appState.inv.length) return; appState.inv.forEach(i => i.team = "CT"); saveState(); updateDashboardUI(); showToast("Все CT"); }
+function premAllT() { if (!hasActiveBeta() || !appState.inv.length) return; appState.inv.forEach(i => i.team = "T"); saveState(); updateDashboardUI(); showToast("Все T"); }
+function premApplyAllStickers(s) { if (!hasActiveBeta() || !appState.inv.length) return; appState.inv.forEach(i => i.sticker = s); saveState(); updateDashboardUI(); showToast("Наклейки"); }
+function premRemoveDuplicates() { if (!hasActiveBeta() || !appState.inv.length) return; const seen = new Set(), u = []; appState.inv.forEach(i => { const k = `${i.defindex}_${i.paint_index}_${i.wear}_${i.team}`; if (!seen.has(k)) { seen.add(k); u.push(i); } }); const r = appState.inv.length - u.length; appState.inv = u; saveState(); updateDashboardUI(); showToast(`Удалено: ${r}`); }
+function premCheckIntegrity() { if (!hasActiveBeta() || !appState.inv.length) return; const before = appState.inv.length; appState.inv = appState.inv.filter(i => i && i.weapon && i.skin); saveState(); updateDashboardUI(); showToast(`Удалено битых: ${before - appState.inv.length}`); }
+function bulkDuplicateLast() { if (!hasActiveBeta() || !appState.inv.length) return; const c = Math.max(1, Math.min(50, parseInt(document.getElementById("bulk-count-input")?.value || "1", 10))); const last = appState.inv[appState.inv.length - 1]; for (let i = 0; i < c; i++) { if (appState.inv.length >= 10000) break; appState.inv.push(JSON.parse(JSON.stringify(last))); } saveState(); updateDashboardUI(); showToast(`${c} копий`); }
+function premAddRandomSkin() { if (!hasActiveBeta() || !dbSkins.length) return; const s = dbSkins[Math.floor(Math.random() * dbSkins.length)]; const co = CATALOG_ITEMS.find(x => x.id.toLowerCase() === s.weapon.toLowerCase()); appState.inv.push({ defindex: co?.defindex || 7, paint_index: s.paint_index, weapon: s.weapon, skin: s.skin, rarity: s.rarity, img: s.img, wear: "FN", float: "0.01", seed: Math.floor(Math.random() * 1000) + 1, team: "BOTH", sticker: "", tag: "", stattrak: false }); saveState(); updateDashboardUI(); showToast(`${s.weapon} | ${s.skin}`); }
+function premLoadTop5() { if (!hasActiveBeta() || !dbSkins.length) return; const sorted = [...dbSkins].sort((a, b) => (RARITY_PRICES[b.rarity] || 0) - (RARITY_PRICES[a.rarity] || 0)); appState.inv = sorted.slice(0, 5).map(s => { const co = CATALOG_ITEMS.find(x => x.id.toLowerCase() === s.weapon.toLowerCase()); return { defindex: co?.defindex || 7, paint_index: s.paint_index, weapon: s.weapon, skin: s.skin, rarity: s.rarity, img: s.img, wear: "FN", float: "0.00", seed: 1, team: "BOTH", sticker: "", tag: "", stattrak: true }; }); saveState(); updateDashboardUI(); switchAppTab("inv"); showToast("Топ-5"); }
+function premLoadAllKnives() { if (!hasActiveBeta() || !dbSkins.length) return; const knives = dbSkins.filter(s => /karambit|bayonet|knife|dagger|falchion/i.test(s.weapon)); appState.inv = knives.slice(0, 50).map(s => { const co = CATALOG_ITEMS.find(x => x.id.toLowerCase() === s.weapon.toLowerCase()); return { defindex: co?.defindex || 507, paint_index: s.paint_index, weapon: s.weapon, skin: s.skin, rarity: s.rarity, img: s.img, wear: "FN", float: "0.00", seed: 1, team: "BOTH", sticker: "", tag: "", stattrak: true }; }); saveState(); updateDashboardUI(); switchAppTab("inv"); showToast(`Ножи: ${appState.inv.length}`); }
+function premLoadAllGloves() { if (!hasActiveBeta() || !dbSkins.length) return; const g = dbSkins.filter(s => /gloves|wraps/i.test(s.weapon)); appState.inv = g.slice(0, 30).map(s => { const co = CATALOG_ITEMS.find(x => x.id.toLowerCase() === s.weapon.toLowerCase()); return { defindex: co?.defindex || 5030, paint_index: s.paint_index, weapon: s.weapon, skin: s.skin, rarity: s.rarity, img: s.img, wear: "FN", float: "0.00", seed: 1, team: "BOTH", sticker: "", tag: "", stattrak: true }; }); saveState(); updateDashboardUI(); switchAppTab("inv"); showToast(`Перчатки: ${appState.inv.length}`); }
+function premLoadRandomByRarity() { if (!hasActiveBeta() || !dbSkins.length) return; const rar = prompt("Редкость (Тайное/Засекреченное/Запрещённое/Армейское/Промышленное/Ширпотреб):", "Тайное"); if (!rar) return; const pool = dbSkins.filter(s => s.rarity.toLowerCase() === rar.toLowerCase()); if (!pool.length) { showToast("Нет скинов"); return; } const s = pool[Math.floor(Math.random() * pool.length)]; const co = CATALOG_ITEMS.find(x => x.id.toLowerCase() === s.weapon.toLowerCase()); appState.inv.push({ defindex: co?.defindex || 7, paint_index: s.paint_index, weapon: s.weapon, skin: s.skin, rarity: s.rarity, img: s.img, wear: "FN", float: "0.01", seed: Math.floor(Math.random() * 1000) + 1, team: "BOTH", sticker: "", tag: "", stattrak: false }); saveState(); updateDashboardUI(); showToast(`${s.weapon} | ${s.skin}`); }
+function saveSnapshot() { if (!hasActiveBeta()) return; const arr = JSON.parse(localStorage.getItem(SNAPSHOTS_KEY) || "[]"); arr.push({ date: new Date().toLocaleString("ru-RU"), items: JSON.parse(JSON.stringify(appState.inv)) }); if (arr.length > 10) arr.shift(); localStorage.setItem(SNAPSHOTS_KEY, JSON.stringify(arr)); showToast("Снапшот сохранён"); }
+function loadLastSnapshot() { if (!hasActiveBeta()) return; const arr = JSON.parse(localStorage.getItem(SNAPSHOTS_KEY) || "[]"); if (!arr.length) { showToast("Нет снапшотов"); return; } appState.inv = arr[arr.length - 1].items; saveState(); updateDashboardUI(); showToast("Снапшот восстановлен"); }
+function renderStats() {
+  const el = document.getElementById("stats-display"); if (!el) return;
+  const total = appState.inv.length;
+  const value = calcInventoryValue();
+  const byRar = {};
+  appState.inv.forEach(i => { byRar[i.rarity] = (byRar[i.rarity] || 0) + 1; });
+  let html = `<div>Предметов: <b style="color:var(--text);">${total}</b></div><div>Стоимость: <b style="color:#34d399;">$${value}</b></div>`;
+  Object.keys(byRar).forEach(k => { html += `<div>${k}: ${byRar[k]}</div>`; });
+  el.innerHTML = html;
+}
+function toggleHotkeys() { if (!hasActiveBeta()) { showToast("Нужна подписка"); return; } hotkeysOn = !hotkeysOn; const btn = document.getElementById("hotkeys-btn"); if (btn) btn.innerText = hotkeysOn ? "Выключить" : "Включить"; showToast(hotkeysOn ? "Горячие клавиши вкл" : "Выкл"); }
+document.addEventListener("keydown", (e) => {
+  if (!hotkeysOn || !appState.user) return;
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT") return;
+  if (e.key === "t" || e.key === "T") toggleTheme();
+  else if (e.key === "p" || e.key === "P") togglePalette();
+  else if (e.key === "i" || e.key === "I") switchAppTab("inv");
+  else if (e.key === "Escape") { closeSkinModal(); closeAccountModal(); document.getElementById("palette-panel")?.classList.add("hidden"); }
+});
+
+function toggleEffect(effect) {
+  if (!hasActiveBeta()) { showToast("Нужна подписка"); return; }
+  activeEffects[effect] = !activeEffects[effect];
+  document.body.classList.toggle("effect-" + effect, activeEffects[effect]);
+  const btn = event?.target; if (btn) btn.innerText = activeEffects[effect] ? "Выключить" : "Включить";
+  if (effect === "confetti" && activeEffects.confetti) document.addEventListener("click", spawnConfetti);
+  else if (effect === "confetti" && !activeEffects.confetti) document.removeEventListener("click", spawnConfetti);
+}
+function spawnConfetti(e) { if (!activeEffects.confetti) return; const card = e.target.closest(".skin-card"); if (!card) return; const rect = card.getBoundingClientRect(); const colors = ["#f43f5e", "#8b5cf6", "#10b981", "#f59e0b", "#3b82f6", "#ec4899"]; for (let i = 0; i < 25; i++) { const p = document.createElement("div"); p.style.cssText = `position:fixed;pointer-events:none;z-index:9999;width:8px;height:8px;border-radius:50%;left:${rect.left + rect.width/2}px;top:${rect.top + rect.height/2}px;background:${colors[i % colors.length]};--tx:${(Math.random()-0.5)*300}px;animation:confettiFall ${1+Math.random()*1.5}s linear forwards`; document.body.appendChild(p); setTimeout(() => p.remove(), 2500); } }
+
+function openAccountModal() {
+  document.getElementById("user-dropdown")?.classList.add("hidden");
+  const n = document.getElementById("acc-new-nick"); if (n) n.value = appState.user?.nick || "";
+  const e = document.getElementById("acc-new-email"); if (e) e.value = appState.user?.email || "";
+  tempAvatar = appState.avatar || ""; updateAvatarPreview();
+  document.querySelectorAll(".avatar-option").forEach(el => el.classList.toggle("selected", el.dataset.avatar === tempAvatar));
+  document.getElementById("account-modal")?.classList.remove("hidden"); refreshIcons();
+}
+function closeAccountModal() { document.getElementById("account-modal")?.classList.add("hidden"); }
+function selectBaseAvatar(el) { tempAvatar = el.dataset.avatar; document.querySelectorAll(".avatar-option").forEach(o => o.classList.remove("selected")); el.classList.add("selected"); updateAvatarPreview(); }
+function previewAvatarUpload(e) { const file = e.target.files?.item(0); if (!file) return; const reader = new FileReader(); reader.onload = ev => { tempAvatar = ev.target.result; document.querySelectorAll(".avatar-option").forEach(o => o.classList.remove("selected")); updateAvatarPreview(); }; reader.readAsDataURL(file); }
+function updateAvatarPreview() { const el = document.getElementById("acc-current-avatar"); if (!el) return; if (tempAvatar) el.innerHTML = `<img src="${tempAvatar}" alt="avatar">`; else el.innerText = (appState.user?.nick || "U").charAt(0).toUpperCase(); }
+async function saveAccountSettings() { if (!appState.user) return; const n = document.getElementById("acc-new-nick")?.value.trim(); const e = document.getElementById("acc-new-email")?.value.trim(); if (n) appState.user.nick = n; if (e) appState.user.email = e; appState.avatar = tempAvatar; saveState(); updateDashboardUI(); closeAccountModal(); showToast("Сохранено"); }
+function clearAllInventory() { if (!appState.inv.length) { showToast("Пусто"); return; } if (!confirm("Удалить все?")) return; appState.inv = []; saveState(); updateDashboardUI(); closeAccountModal(); showToast("Очищено"); }
+
+function openApp() { document.getElementById("view-landing")?.classList.add("hidden"); document.getElementById("view-auth")?.classList.add("hidden"); document.getElementById("view-app")?.classList.remove("hidden"); updateDashboardUI(); switchAppTab("cabinet"); refreshIcons(); }
+function calcInventoryValue() { let t = 0; appState.inv.forEach(i => { let b = RARITY_PRICES[i.rarity] || 120; if (i.stattrak) b *= 1.45; if (i.sticker) b += 1200; t += Math.round(b); }); return t.toLocaleString("en-US"); }
+
+function updateDashboardUI() {
+  if (!appState.user) return;
+  const ab = hasActiveBeta(), ms = ab ? 10000 : 25, fl = (appState.user.nick || "U").charAt(0).toUpperCase();
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.innerText = v; };
+  set("top-nick", appState.user.nick); set("cab-nick", appState.user.nick); set("cab-email", appState.user.email);
+  const sc = document.getElementById("slots-counter"); if (sc) sc.innerHTML = `<i data-lucide="layers"></i> ${appState.inv.length} из ${ms}`;
+  const v = document.getElementById("prem-inv-value"); if (v) v.innerText = "$" + calcInventoryValue();
+  const np = document.getElementById("nav-prem"); if (np) np.classList.toggle("locked-tab", !ab);
+  const pl = document.getElementById("prem-nav-lock"); if (pl) pl.innerHTML = ab ? '<i data-lucide="check-circle-2"></i>' : '<i data-lucide="lock"></i>';
+  const pb1 = document.getElementById("palette-btn-landing"); if (pb1) pb1.classList.toggle("hidden", !ab);
+  const pb2 = document.getElementById("palette-btn-app"); if (pb2) pb2.classList.toggle("hidden", !ab);
+  const ci = document.getElementById("btn-clear-inv"); if (ci) ci.classList.toggle("hidden", !ab);
+  const ta = document.getElementById("top-avatar-box"), ca = document.getElementById("cab-avatar-box");
+  if (ta && ca) { if (appState.avatar) { ta.innerHTML = `<img src="${appState.avatar}" alt="">`; ca.innerHTML = `<img src="${appState.avatar}" alt="">`; } else { ta.innerText = fl; ca.innerText = fl; } }
+  const sub = document.getElementById("cab-sub-status"), fb = document.getElementById("freeze-btn"), fd = document.getElementById("freeze-desc");
+  if (sub && fb && fd) {
+    if (!appState.isBeta) { sub.innerText = "Отсутствует"; sub.style.color = "#f87171"; fb.innerText = "Не активна"; fd.innerText = "Активируйте подписку."; }
+    else if (appState.isFrozen) { sub.innerText = "Заморожена"; sub.style.color = "#38bdf8"; fb.innerText = "Разморозить"; }
+    else { sub.innerText = "Бета-тест+"; sub.style.color = "#34d399"; fb.innerText = "Заморозить"; }
+  }
+  document.getElementById("launcher-link-badge")?.classList.toggle("hidden", !window.__launcherOnline);
+  if (appState.accentTheme === "custom" && appState.customAccent) applyCustomAccent(appState.customAccent);
+  else if (appState.accentTheme && appState.accentTheme !== "default") document.body.classList.add("accent-" + appState.accentTheme);
+  if (appState.customBg) applyCustomBg(appState.customBg);
+  applyBgFilters(); applyCardFilters();
+  renderMyInventory(); renderCfgList(); renderProfileTab(); renderStats(); refreshIcons(); updateSwatchSelection();
+}
+
+function toggleFreezeSub() { if (!appState.isBeta) return; appState.isFrozen = !appState.isFrozen; saveState(); updateDashboardUI(); renderWeaponsGrid(); showToast(appState.isFrozen ? "Заморожена" : "Разморожена"); }
+function switchAppTab(tab) {
+  if (tab === "prem" && !hasActiveBeta()) { switchAppTab("sub"); return; }
+  const tabs = ["cabinet", "profile", "inv", "cfg", "prem", "sub", "upd"];
+  tabs.forEach(t => { document.getElementById("tab-" + t)?.classList.toggle("hidden", t !== tab); document.getElementById("nav-" + t)?.classList.toggle("active", t === tab); });
+  if (tab === "inv") showMyInventory();
+  if (tab === "profile") renderProfileTab();
+  if (tab === "prem") { renderStats(); applyBgFilters(); applyCardFilters(); }
+  if (carouselInterval) clearInterval(carouselInterval);
+  refreshIcons();
+}
+
+function showMyInventory() { document.getElementById("inv-mode-my")?.classList.remove("hidden"); document.getElementById("inv-mode-weapons")?.classList.add("hidden"); document.getElementById("inv-mode-skins")?.classList.add("hidden"); renderMyInventory(); }
+function getRarityBg(r) { return RARITY_STYLES[r] || RARITY_STYLES["Тайное"]; }
+function getWearFilterStyle(f) { const v = parseFloat(f || 0.01); return `brightness(${(1.06 - v * 0.32).toFixed(2)}) contrast(${(1.0 + v * 0.25).toFixed(2)})`; }
+
+function renderMyInventory() {
+  const ee = document.getElementById("my-inv-empty"), ge = document.getElementById("my-inv-grid");
+  if (!ee || !ge) return;
+  if (!appState.inv.length) { ee.classList.remove("hidden"); ge.innerHTML = ""; refreshIcons(); return; }
+  ee.classList.add("hidden");
+  ge.innerHTML = appState.inv.map((item, idx) => `
+    <div class="skin-card" style="background:${getRarityBg(item.rarity)};">
+      <div style="display:flex; justify-content:space-between; width:100%; gap:4px;">
+        <span class="rar-badge">${item.stattrak ? "ST™ " : ""}${item.wear || "FN"}</span>
+        <div style="display:flex; gap:4px;">
+          <button class="btn" style="padding:4px 7px; background:rgba(0,0,0,0.45); color:#fff; border:none;" onclick="editInvItem(${idx})"><i data-lucide="pencil" style="width:13px;height:13px;"></i></button>
+          <button class="btn" style="padding:4px 7px; background:rgba(0,0,0,0.45); color:#fff; border:none;" onclick="removeFromInv(${idx})"><i data-lucide="x" style="width:13px;height:13px;"></i></button>
+        </div>
+      </div>
+      <img src="${item.img}" onerror="this.onerror=null;this.src=makeArtSvg('${item.weapon.replace(/'/g,"")}','${item.skin.replace(/'/g,"")}','#6366f1','#1e1b4b')" style="filter:drop-shadow(0 8px 14px rgba(0,0,0,0.6)) ${getWearFilterStyle(item.float)};">
+      <div><div class="skin-sub">${item.weapon}${item.crateKey ? " • " + item.crateKey : ""}</div><div class="skin-title">${item.skin}</div></div>
+    </div>
+  `).join("");
+  refreshIcons();
+}
+
+function removeFromInv(i) { appState.inv.splice(i, 1); saveState(); updateDashboardUI(); }
+function openCatalogWeapons() { document.getElementById("inv-mode-my")?.classList.add("hidden"); document.getElementById("inv-mode-weapons")?.classList.remove("hidden"); document.getElementById("inv-mode-skins")?.classList.add("hidden"); renderWeaponsGrid(); }
+
+// ===== КАТАЛОГ: смена картинок каждые 5 секунд (было 3.5) =====
+function renderWeaponsGrid() {
+  if (carouselInterval) clearInterval(carouselInterval);
+  const cat = document.getElementById("cat-filter")?.value || "all", q = document.getElementById("weapon-search")?.value.trim().toLowerCase() || "", grid = document.getElementById("weapons-grid"); if (!grid) return;
+  const ab = hasActiveBeta();
+  const f = CATALOG_ITEMS.filter(w => { if (cat !== "all" && w.cat !== cat) return false; if (q && !w.ru.toLowerCase().includes(q) && !w.id.toLowerCase().includes(q)) return false; return true; });
+  grid.innerHTML = f.map((w, idx) => {
+    const il = w.betaOnly && !ab, iu = getPreviewForCatalogItem(w);
+    return `<div class="weapon-card ${il ? "locked-cat" : ""}" onclick="handleCatalogClick('${w.id}')">
+      <span class="weapon-count">${il ? '<i data-lucide="lock" style="width:11px;height:11px;"></i>' : getRealItemsForCatalog(w).length}</span>
+      <div class="weapon-img-wrap">
+        <img id="w-img-a-${idx}" src="${iu}" onerror="this.onerror=null;this.src=makeArtSvg('${w.id}','CS2','#6366f1','#312e81')" loading="lazy">
+        <img id="w-img-b-${idx}" src="" style="opacity:0;" alt="">
+      </div>
+      <div class="weapon-name">${w.ru}</div>
+    </div>`;
+  }).join("");
+  carouselInterval = setInterval(() => {
+    f.forEach((w, idx) => {
+      const imgA = document.getElementById(`w-img-a-${idx}`), imgB = document.getElementById(`w-img-b-${idx}`);
+      if (!imgA || !imgB) return;
+      const pool = getRealItemsForCatalog(w); if (!pool.length) return;
+      const randomSkin = pool[Math.floor(Math.random() * pool.length)];
+      imgB.onload = () => {
+        imgB.style.opacity = "1"; imgA.style.opacity = "0";
+        setTimeout(() => {
+          imgA.src = imgB.src; imgB.style.transition = "none"; imgB.style.opacity = "0"; imgA.style.transition = "opacity 0.6s ease-in-out";
+          setTimeout(() => { imgB.style.transition = "opacity 0.6s ease-in-out"; }, 30);
+        }, 650);
+      };
+      imgB.onerror = function() { this.onerror = null; this.src = makeArtSvg(randomSkin.weapon, randomSkin.skin, "#6366f1", "#1e1b4b"); };
+      imgB.style.opacity = "0"; imgB.src = randomSkin.img;
+    });
+  }, 5000); // 5 секунд между сменами
+  refreshIcons();
+}
+
+function handleCatalogClick(id) {
+  if (carouselInterval) clearInterval(carouselInterval);
+  const item = CATALOG_ITEMS.find(x => x.id === id); if (!item) return;
+  if (item.betaOnly && !hasActiveBeta()) { showToast("Доступно с подпиской"); return; }
+  activeCatalogItem = item; skinsPageLimit = 60;
+  document.getElementById("selected-weapon-title").innerText = item.ru;
+  document.getElementById("skin-search").value = "";
+  document.getElementById("rarity-filter").value = "all";
+  document.getElementById("inv-mode-my")?.classList.add("hidden");
+  document.getElementById("inv-mode-weapons")?.classList.add("hidden");
+  document.getElementById("inv-mode-skins")?.classList.remove("hidden");
+  renderSkinsForWeapon();
+}
+
+function resetSkinsPage() { skinsPageLimit = 60; renderSkinsForWeapon(); }
+function loadMoreSkins() { skinsPageLimit += 60; renderSkinsForWeapon(); }
+function getFilteredSkinsList() { if (!activeCatalogItem) return []; const rar = document.getElementById("rarity-filter")?.value || "all", q = document.getElementById("skin-search")?.value.trim().toLowerCase() || ""; return getRealItemsForCatalog(activeCatalogItem).filter(s => { if (rar !== "all" && s.rarity !== rar) return false; if (q && !s.skin.toLowerCase().includes(q)) return false; return true; }); }
+function renderSkinsForWeapon() { const f = getFilteredSkinsList(), sl = f.slice(0, skinsPageLimit), grid = document.getElementById("skins-grid"); if (!grid) return; grid.innerHTML = sl.map((s, idx) => `<div class="skin-card" style="background:${getRarityBg(s.rarity)};" onclick="openSkinModalByIndex(${idx})"><span class="rar-badge">${s.rarity}</span><img src="${s.img}" onerror="this.onerror=null;this.src=makeArtSvg('${s.weapon.replace(/'/g,"")}','${s.skin.replace(/'/g,"")}','#6366f1','#1e1b4b')" loading="lazy"><div><div class="skin-sub">${s.weapon}</div><div class="skin-title">${s.skin}</div></div></div>`).join(""); document.getElementById("skins-more-wrap")?.classList.toggle("hidden", sl.length >= f.length); refreshIcons(); }
+
+function openSkinModalByIndex(idx) {
+  const f = getFilteredSkinsList(), skin = f[idx]; if (!skin) return;
+  editingInvIndex = -1;
+  modalSkinData = { defindex: activeCatalogItem?.defindex || 7, paint_index: skin.paint_index, weapon: skin.weapon, skin: skin.skin, rarity: skin.rarity, img: skin.img };
+  document.getElementById("m-weapon").innerText = skin.weapon;
+  document.getElementById("m-skin").innerText = skin.skin;
+  document.getElementById("m-img").src = skin.img;
+  const isCrate = activeCatalogItem?.type === "crates";
+  const isExtra = activeCatalogItem?.cat === "extra" && !isCrate;
+  document.getElementById("modal-params").classList.toggle("hidden", isCrate || isExtra);
+  document.getElementById("modal-crate-params").classList.toggle("hidden", !isCrate);
+  document.getElementById("skin-modal")?.classList.remove("hidden");
+  refreshIcons();
+}
+
+function editInvItem(idx) {
+  const item = appState.inv[idx]; if (!item) return;
+  editingInvIndex = idx; modalSkinData = JSON.parse(JSON.stringify(item));
+  document.getElementById("m-weapon").innerText = item.weapon;
+  document.getElementById("m-skin").innerText = item.skin;
+  document.getElementById("m-img").src = item.img;
+  if (document.getElementById("m-float")) {
+    document.getElementById("m-float").value = item.float || 0.01;
+    document.getElementById("m-seed").value = item.seed || 1;
+    document.getElementById("m-team").value = item.team || "BOTH";
+    document.getElementById("m-sticker").value = item.sticker || "";
+    document.getElementById("m-stattrak").checked = Boolean(item.stattrak);
+  }
+  const isCrate = item.weapon === "Кейс";
+  const isExtra = ["Наклейка", "Брелок", "Нашивка", "Графити", "Музыка", "Медаль", "Агент CT", "Агент T"].includes(item.weapon);
+  document.getElementById("modal-params").classList.toggle("hidden", isCrate || isExtra);
+  document.getElementById("modal-crate-params").classList.toggle("hidden", !isCrate);
+  if (isCrate && document.getElementById("m-crate-key")) {
+    document.getElementById("m-crate-key").value = item.crateKey || "Нет ключа";
+    document.getElementById("m-crate-count").value = 1;
+  }
+  document.getElementById("m-confirm-btn").innerText = "Сохранить";
+  document.getElementById("skin-modal")?.classList.remove("hidden"); refreshIcons();
+}
+
+function closeSkinModal() { document.getElementById("skin-modal")?.classList.add("hidden"); }
+function updateFloatLabel(v) { document.getElementById("m-float-lbl").innerText = `FN • ${parseFloat(v).toFixed(2)}`; }
+
+function confirmAddSkin() {
+  if (!modalSkinData) return;
+  const ab = hasActiveBeta(), ms = ab ? 10000 : 25;
+  const isCrate = modalSkinData.weapon === "Кейс";
+  const isExtra = ["Наклейка", "Брелок", "Нашивка", "Графити", "Музыка", "Медаль", "Агент CT", "Агент T"].includes(modalSkinData.weapon);
+  let builtItem = { ...modalSkinData };
+  if (isCrate) {
+    const key = document.getElementById("m-crate-key").value;
+    const count = Math.max(1, Math.min(20, parseInt(document.getElementById("m-crate-count").value) || 1));
+    builtItem.crateKey = key;
+    if (editingInvIndex >= 0) appState.inv.splice(editingInvIndex, 1, builtItem);
+    else { if (appState.inv.length + count > ms) { showToast("Лимит"); return; } for (let i = 0; i < count; i++) appState.inv.push({ ...builtItem, id: Date.now() + i }); }
+  } else if (isExtra) {
+    if (editingInvIndex >= 0) appState.inv.splice(editingInvIndex, 1, builtItem);
+    else { if (appState.inv.length + 1 > ms) { showToast("Лимит"); return; } appState.inv.push(builtItem); }
+  } else {
+    builtItem.wear = "FN";
+    builtItem.float = document.getElementById("m-float")?.value || "0.01";
+    builtItem.seed = document.getElementById("m-seed")?.value || 1;
+    builtItem.team = document.getElementById("m-team")?.value || "BOTH";
+    builtItem.sticker = document.getElementById("m-sticker")?.value || "";
+    builtItem.stattrak = document.getElementById("m-stattrak")?.checked || false;
+    if (editingInvIndex >= 0) appState.inv.splice(editingInvIndex, 1, builtItem);
+    else { if (appState.inv.length + 1 > ms) { showToast("Лимит"); return; } appState.inv.push(builtItem); }
+  }
+  saveState(); updateDashboardUI(); closeSkinModal(); showMyInventory(); showToast("Добавлено");
+}
+
+function saveCurrentToCfg() { if (!appState.inv.length) { showToast("Добавьте скин"); return; } const n = prompt("Название:", "Сборка #" + (appState.cfgs.length + 1)); if (!n) return; appState.cfgs.push({ name: n, date: new Date().toLocaleDateString("ru-RU"), items: JSON.parse(JSON.stringify(appState.inv)) }); saveState(); renderCfgList(); showToast("Сохранено"); }
+function renderCfgList() { const el = document.getElementById("cfg-list"); if (!el) return; if (!appState.cfgs.length) { el.innerHTML = `<div class="card-panel" style="grid-column:1/-1; text-align:center; color:var(--sub);">Пусто.</div>`; return; } el.innerHTML = appState.cfgs.map((c, i) => `<div class="card-panel"><div style="font-weight:800; font-size:16px; margin-bottom:6px;">${c.name}</div><div style="font-size:13px; color:var(--sub); margin-bottom:14px;">${c.items.length} шт. • ${c.date}</div><div style="display:flex; gap:10px;"><button class="btn btn-primary" style="flex:1;" onclick="loadCfg(${i})">Применить</button><button class="btn btn-danger" onclick="deleteCfg(${i})"><i data-lucide="trash-2"></i></button></div></div>`).join(""); refreshIcons(); }
+function loadCfg(i) { const c = appState.cfgs[i]; if (!c) return; appState.inv = JSON.parse(JSON.stringify(c.items)); saveState(); updateDashboardUI(); switchAppTab("inv"); }
+function deleteCfg(i) { appState.cfgs.splice(i, 1); saveState(); renderCfgList(); }
+
+function generateBetaKey() { const rnd = () => Math.random().toString(36).substring(2, 6).toUpperCase(); appState.lastGenKey = `SG-BETA-${rnd()}-${rnd()}`; const el = document.getElementById("gen-key-display"); if (el) el.innerText = appState.lastGenKey; }
+function copyGeneratedKey() { if (!appState.lastGenKey) generateBetaKey(); const key = appState.lastGenKey; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(key).catch(() => {}); const keyInput = document.getElementById("key-input"); if (keyInput) keyInput.value = key; switchAppTab("cabinet"); showToast("Ключ вставлен"); }
+function activateKey() { const v = document.getElementById("key-input")?.value.trim().toUpperCase() || ""; if (!v.startsWith("SG-BETA-")) { showToast("Неверный формат"); return; } appState.isBeta = true; appState.isFrozen = false; appState.days = 30; saveState(); updateDashboardUI(); renderWeaponsGrid(); showToast("Подписка активирована"); }
+
+const LAUNCHER_SYNC_URL = "http://127.0.0.1:48123/callback";
+window.__launcherOnline = false;
+function saveState() {
+  if (!appState.user) return;
+  localStorage.setItem("skinglide_state_" + (appState.user.id || appState.user.nick), JSON.stringify(appState));
+  if (appState.launcherLinked || window.__launcherOnline) pushToLauncherSilent();
+  if (appState.user.id) {
+    clearTimeout(_saveDebounce);
+    _saveDebounce = setTimeout(() => {
+      fetch(WORKER_BASE + "/api/save", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: appState.user.id, nick: appState.user.nick, inv: appState.inv, isBeta: appState.isBeta, days: appState.days, avatar: appState.avatar }) }).catch(() => {});
+    }, 600);
+  }
+}
+function pushToLauncherSilent() { if (!appState.user) return; const payload = { nick: appState.user.nick, avatar: appState.avatar || "", isBeta: hasActiveBeta(), days: appState.days, authorized: true, inv: appState.inv.map(x => ({ defindex: x.defindex, paint_index: x.paint_index, name: x.weapon + " | " + x.skin, wear: x.float, seed: x.seed, team: x.team, sticker: x.sticker, stattrak: x.stattrak, nametag: x.tag })) }; fetch(LAUNCHER_SYNC_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true, mode: "cors" }).then(r => { window.__launcherOnline = r.ok; updateLauncherBadge(); }).catch(() => { window.__launcherOnline = false; updateLauncherBadge(); }); }
+setInterval(() => { if (appState.user) pushToLauncherSilent(); }, 30000);
+function notifyLauncherAfterLogin() { if (appState.user) pushToLauncherSilent(); }
+function updateLauncherBadge() { document.getElementById("launcher-link-badge")?.classList.toggle("hidden", !window.__launcherOnline); refreshIcons(); }
+function loginViaLauncher() { if (!appState.user) { showAuthError("Сначала войдите."); return; } pushToLauncherSilent(); window.location.href = "skinglide://auth"; }
+
+refreshIcons();
+buildSwatches();
+fetchOfficialDatabases();
+applyBgFilters();
+applyCardFilters();
+
+const _sessionId = localStorage.getItem("skinglide_session");
+if (_sessionId) {
+  (async () => {
+    try {
+      const res = await fetch(WORKER_BASE + "/api/user?id=" + encodeURIComponent(_sessionId));
+      const data = await res.json();
+      if (data.success) {
+        appState = defaultAppState();
+        appState.user = { id: data.user.id, nick: data.user.nick, email: data.user.email };
+        appState.avatar = data.user.avatar || ""; appState.isBeta = Boolean(data.user.isBeta);
+        appState.days = data.user.days || 0; appState.inv = data.user.inv || [];
+        openApp();
+      } else { localStorage.removeItem("skinglide_session"); localStorage.removeItem("skinglide_session_nick"); }
+    } catch (e) {}
+  })();
+}
+
+document.addEventListener("DOMContentLoaded", () => { setTimeout(initGoogleButton, 800); });
+</script>
+</body>
+</html>
