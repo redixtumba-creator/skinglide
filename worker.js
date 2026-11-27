@@ -189,7 +189,7 @@ async function verifyGoogleToken(token, clientId) {
     if (!["https://google.com", "://google.com"].includes(payload.iss)) return null;
     if (payload.exp * 1000 < Date.now()) return null;
 
-    const certsRes = await fetch("https://www.googleapis.com/oauth2/v3/certs");
+    const certsRes = await fetch("https://googleapis.com");
     const certs = await certsRes.json();
     const header = JSON.parse(decodeBase64Url(parts[0]));
     const key = certs.keys.find(k => k.kid === header.kid);
