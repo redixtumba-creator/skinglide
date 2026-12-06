@@ -1,6 +1,6 @@
-const MAX_REQ_PER_10_SEC = 80;
-const HONEYPOT_NICK = "admin";
-const HONEYPOT_PASS = "admin123";
+const MAX_REQ_PER_10_SEC = 150;
+const BOT_ATTEMPTS_LIMIT = 8;
+const BOT_WINDOW_MS = 5000;
 
 let reqWindowStart = Date.now();
 let reqCountInWindow = 0;
@@ -20,7 +20,7 @@ export default {
     const secBlock = await checkSecurity(request, env, ctx, cors);
     if (secBlock) return secBlock;
 
-    if (url.pathname === "/api/register" && request.method === "POST") return handleRegister(request, env, cors);
+    if (url.pathname === "/api/register" && request.method === "POST") return handleRegister(request, env, ctx, cors);
     if (url.pathname === "/api/login" && request.method === "POST") return handleLogin(request, env, ctx, cors);
     if (url.pathname === "/api/google-login" && request.method === "POST") return handleGoogleLogin(request, env, cors);
     if (url.pathname === "/api/user" && request.method === "GET") return handleGetUser(request, env, cors);
@@ -43,23 +43,29 @@ async function sendEmergencyAlert(env, ctx, title, details) {
   const timeStr = new Date().toLocaleString("ru-RU", { timeZone: "Europe/Minsk" });
   const text = `🚨 <b>ТРЕВОГА SKINGLIDE!</b>\n\n<b>Событие:</b> ${title}\n<b>Детали:</b> ${details}\n<b>Время:</b> ${timeStr}`;
 
-  const task = (async () => {
-    for (let i = 1; i <= 3; i++) {
-      await fetch(`https://telegram.org{env.TG_BOT_TOKEN}/sendMessage`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          chat_id: env.TG_CHAT_ID,
-          text: `[СИГНАЛ ${i}/3]\n${text}`,
-          parse_mode: "HTML",
-          disable_notification: false
-        })
-      }).catch(() => {});
-      await new Promise(r => setTimeout(r, 800));
-    }
-  })();
+  const sendMsg = async (num) => {
+    await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        chat_id: env.TG_CHAT_ID,
+        text: `[СИГНАЛ ${num}/3]\n${text}`,
+        parse_mode: "HTML",
+        disable_notification: false
+      })
+    }).catch(() => {});
+  };
 
-  if (ctx && ctx.waitUntil) ctx.waitUntil(task);
+  await sendMsg(1);
+
+  if (ctx && ctx.waitUntil) {
+    ctx.waitUntil((async () => {
+      await new Promise(r => setTimeout(r, 800));
+      await sendMsg(2);
+      await new Promise(r => setTimeout(r, 800));
+      await sendMsg(3);
+    })());
+  }
 }
 
 async function checkSecurity(request, env, ctx, cors) {
@@ -73,19 +79,19 @@ async function checkSecurity(request, env, ctx, cors) {
   reqCountInWindow++;
 
   if (reqCountInWindow > MAX_REQ_PER_10_SEC) {
-    sendEmergencyAlert(env, ctx, "DDoS-нагрузка на сервер!", `Поток: ${reqCountInWindow} запросов за 10 сек. Сайт переведён в режим защиты.`);
+    await sendEmergencyAlert(env, ctx, "DDoS-нагрузка на сервер!", `Поток: ${reqCountInWindow} запросов за 10 сек. Сайт переведён в режим защиты.`);
     return new Response(
       JSON.stringify({ success: false, error: "Сервер переведён в режим защиты от перегрузки. Повторите через минуту." }),
       { status: 503, headers: { ...cors, "Content-Type": "application/json" } }
     );
   }
 
-  if (ip !== "unknown") {
+  if (ip !== "unknown" && env.DB) {
     try {
       const ban = await env.DB.prepare("SELECT banned_until FROM banned_ips WHERE ip = ?").bind(ip).first();
       if (ban && ban.banned_until > now) {
         return new Response(
-          JSON.stringify({ success: false, error: "Ваш IP заблокирован системой безопасности SkinGlide." }),
+          JSON.stringify({ success: false, error: "Ваш IP заблокирован за автоматический флуд запросами." }),
           { status: 403, headers: { ...cors, "Content-Type": "application/json" } }
         );
       }
@@ -95,23 +101,23 @@ async function checkSecurity(request, env, ctx, cors) {
   return null;
 }
 
-async function registerFailedLogin(request, env, ctx) {
+async function registerBotActivity(request, env, ctx, actionName) {
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-  if (ip === "unknown") return;
+  if (ip === "unknown" || !env.DB) return;
   const now = Date.now();
 
   try {
     const row = await env.DB.prepare("SELECT attempts, first_attempt_at FROM login_attempts WHERE ip = ?").bind(ip).first();
-    if (!row || (now - row.first_attempt_at > 15000)) {
+    if (!row || (now - row.first_attempt_at > BOT_WINDOW_MS)) {
       await env.DB.prepare("INSERT OR REPLACE INTO login_attempts (ip, attempts, first_attempt_at) VALUES (?, 1, ?)")
         .bind(ip, now).run();
     } else {
       const newAttempts = row.attempts + 1;
-      if (newAttempts >= 4) {
-        await env.DB.prepare("INSERT OR REPLACE INTO banned_ips (ip, reason, banned_until) VALUES (?, 'Brute-force', ?)")
-          .bind(ip, now + 7200000).run();
+      if (newAttempts >= BOT_ATTEMPTS_LIMIT) {
+        await env.DB.prepare("INSERT OR REPLACE INTO banned_ips (ip, reason, banned_until) VALUES (?, ?, ?)")
+          .bind(ip, `Bot flood (${actionName})`, now + 7200000).run();
         await env.DB.prepare("DELETE FROM login_attempts WHERE ip = ?").bind(ip).run();
-        sendEmergencyAlert(env, ctx, "Авто-бан взломщика (Brute-force)", `IP ${ip} пытался подобрать пароль и заблокирован на 2 часа.`);
+        await sendEmergencyAlert(env, ctx, "Авто-бан бота!", `IP ${ip} делал слишком быстрые запросы (${actionName}: ${newAttempts} раз за 5 сек) и забанен на 2 часа.`);
       } else {
         await env.DB.prepare("UPDATE login_attempts SET attempts = ? WHERE ip = ?")
           .bind(newAttempts, ip).run();
@@ -127,8 +133,10 @@ async function hashPassword(pass) {
   return hashArray.map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-async function handleRegister(request, env, cors) {
+async function handleRegister(request, env, ctx, cors) {
   try {
+    await registerBotActivity(request, env, ctx, "Регистрация");
+
     const { nick, email, pass } = await request.json();
     if (!nick || !email || !pass) return Response.json({ success: false, error: "Заполните все поля" }, { headers: cors });
 
@@ -154,26 +162,16 @@ async function handleLogin(request, env, ctx, cors) {
     const { nick, pass } = await request.json();
     if (!nick || !pass) return Response.json({ success: false, error: "Введите логин и пароль" }, { headers: cors });
 
-    if (String(nick).toLowerCase() === HONEYPOT_NICK && String(pass) === HONEYPOT_PASS) {
-      const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-      if (ip !== "unknown") {
-        await env.DB.prepare("INSERT OR REPLACE INTO banned_ips (ip, reason, banned_until) VALUES (?, 'Honeypot', ?)")
-          .bind(ip, Date.now() + 315360000000).run();
-      }
-      sendEmergencyAlert(env, ctx, "Сработала ловушка (Honeypot)!", `IP ${ip} ввёл пароль-ловушку и получил вечный бан.`);
-      return Response.json({ success: false, error: "Доступ заблокирован системой безопасности." }, { status: 403, headers: cors });
-    }
-
     const row = await env.DB.prepare("SELECT * FROM users WHERE nick = ?").bind(nick).first();
     if (!row) {
-      await registerFailedLogin(request, env, ctx);
+      await registerBotActivity(request, env, ctx, "Подбор логина");
       return Response.json({ success: false, error: "Пользователь не найден" }, { headers: cors });
     }
     if (!row.password_hash) return Response.json({ success: false, error: "Этот аккаунт создан через Google. Войдите через Google." }, { headers: cors });
 
     const hash = await hashPassword(pass);
     if (hash !== row.password_hash) {
-      await registerFailedLogin(request, env, ctx);
+      await registerBotActivity(request, env, ctx, "Подбор пароля");
       return Response.json({ success: false, error: "Неверный пароль" }, { headers: cors });
     }
 
@@ -241,6 +239,7 @@ async function handleGetUser(request, env, cors) {
     const url = new URL(request.url);
     const id = url.searchParams.get("id");
     let row;
+
     if (id) {
       row = await env.DB.prepare("SELECT * FROM users WHERE id = ?").bind(id).first();
     } else {
@@ -248,7 +247,9 @@ async function handleGetUser(request, env, cors) {
       if (!nick) return Response.json({ success: false, error: "Нет id/nick" }, { headers: cors });
       row = await env.DB.prepare("SELECT * FROM users WHERE nick = ?").bind(nick).first();
     }
+
     if (!row) return Response.json({ success: false, error: "Не найден" }, { headers: cors });
+
     return Response.json({
       success: true,
       user: {
@@ -303,6 +304,7 @@ async function verifyGoogleToken(token, clientId) {
 
     const certsRes = await fetch("googleapis.com");
     const certs = await certsRes.json();
+
     const header = JSON.parse(decodeBase64Url(parts[0]));
     const key = certs.keys.find(k => k.kid === header.kid);
     if (!key) return null;
@@ -310,12 +312,11 @@ async function verifyGoogleToken(token, clientId) {
     const cryptoKey = await crypto.subtle.importKey(
       "jwk", key, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]
     );
-
     const rawSig = decodeBase64Url(parts[2]);
     const signature = Uint8Array.from(rawSig, c => c.charCodeAt(0));
     const data = new TextEncoder().encode(parts[0] + "." + parts[1]);
-    const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", cryptoKey, signature, data);
 
+    const valid = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", cryptoKey, signature, data);
     return valid ? payload : null;
   } catch {
     return null;
