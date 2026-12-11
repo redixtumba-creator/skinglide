@@ -135,84 +135,118 @@
   #toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; pointer-events: none; }
   .toast { background: var(--panel); border: 1px solid var(--accent); color: var(--text); padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; box-shadow: var(--glow); opacity: 0; transform: translateX(100%); transition: 0.3s; pointer-events: auto; }
   .toast.show { opacity: 1; transform: translateX(0); }
-  .profile-banner { height: 180px; border-radius: 20px; background: linear-gradient(135deg, var(--accent), var(--accent2)); margin-bottom: 16px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 20px; }
-  .profile-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .profile-banner { height: 180px; border-radius: 20px; margin-bottom: 16px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 20px; background-size: cover; background-position: center; }
+  .profile-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
   .profile-banner .info { position: relative; z-index: 2; display: flex; align-items: center; gap: 14px; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
   .profile-avatar-lg { width: 84px; height: 84px; border-radius: 50%; border: 3px solid #fff; overflow: hidden; background: var(--card); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; color: #fff; }
   .profile-avatar-lg img { width: 100%; height: 100%; object-fit: cover; }
   .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
 
-  /* WELCOME BANNER STYLES (FULL SCREEN) */
   #welcome-banner {
-    position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    width: 100vw;
-    height: 100vh;
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; width: 100vw; height: 100vh;
     background: linear-gradient(135deg, var(--accent), var(--accent2));
     display: flex; align-items: center; justify-content: center;
-    z-index: 99999;
-    color: #fff;
-    font-size: 10vw;
-    font-weight: 900;
-    letter-spacing: 1vw;
-    text-transform: uppercase;
+    z-index: 99999; color: #fff; font-size: 10vw; font-weight: 900; letter-spacing: 1vw; text-transform: uppercase;
     text-shadow: 0 0 40px rgba(255,255,255,0.5), 0 0 80px var(--accent);
-    opacity: 0;
-    transform: scale(0.9);
-    transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
-    pointer-events: none;
+    opacity: 0; transform: scale(0.9); transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1); pointer-events: none;
   }
-  #welcome-banner.show {
-    opacity: 1;
-    transform: scale(1);
-  }
+  #welcome-banner.show { opacity: 1; transform: scale(1); }
 
-  /* КОЛЕСО ФОРТУНЫ */
-  #wheel-modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000;
-  }
-  .wheel-box {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 30px; text-align: center; max-width: 500px; width: 100%;
-  }
-  .wheel-container {
-    position: relative; width: 300px; height: 300px; margin: 0 auto 20px;
-  }
+  #wheel-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.8); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+  .wheel-box { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 30px; text-align: center; max-width: 500px; width: 100%; }
+  .wheel-container { position: relative; width: 300px; height: 300px; margin: 0 auto 20px; }
   .wheel {
     width: 100%; height: 100%; border-radius: 50%; border: 5px solid var(--accent);
-    background: conic-gradient(
-      #f43f5e 0deg 45deg, #8b5cf6 45deg 90deg, #10b981 90deg 135deg, #f59e0b 135deg 180deg,
-      #3b82f6 180deg 225deg, #ec4899 225deg 270deg, #14b8a6 270deg 315deg, #6366f1 315deg 360deg
-    );
-    transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99);
-    box-shadow: 0 0 30px rgba(99,102,241,0.5);
+    background: conic-gradient(#f43f5e 0deg 45deg, #8b5cf6 45deg 90deg, #10b981 90deg 135deg, #f59e0b 135deg 180deg, #3b82f6 180deg 225deg, #ec4899 225deg 270deg, #14b8a6 270deg 315deg, #6366f1 315deg 360deg);
+    transition: transform 5s cubic-bezier(0.17, 0.67, 0.12, 0.99); box-shadow: 0 0 30px rgba(99,102,241,0.5);
   }
-  .wheel-pointer {
-    position: absolute; top: -15px; left: 50%; transform: translateX(-50%);
-    width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid var(--accent); z-index: 2;
-  }
+  .wheel-pointer { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); width: 0; height: 0; border-left: 15px solid transparent; border-right: 15px solid transparent; border-top: 25px solid var(--accent); z-index: 2; }
   
-  /* КАТАЛОГ СКИНОВ - КОРОБКА */
-  #crate-modal {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; flex-direction: column;
-  }
-  .crate-box {
-    width: 90%; max-width: 800px; height: 200px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; position: relative; display: flex; align-items: center;
-  }
-  .crate-items {
-    display: flex; gap: 10px; padding: 10px; transition: transform 4s cubic-bezier(0.1, 0.8, 0.2, 1);
-  }
-  .crate-item {
-    width: 120px; height: 120px; flex-shrink: 0; background: var(--card); border: 2px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative;
-  }
+  #crate-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 1000; flex-direction: column; }
+  .crate-box { width: 90%; max-width: 800px; height: 200px; background: var(--panel); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; position: relative; display: flex; align-items: center; }
+  .crate-items { display: flex; gap: 10px; padding: 10px; transition: transform 4s cubic-bezier(0.1, 0.8, 0.2, 1); }
+  .crate-item { width: 120px; height: 120px; flex-shrink: 0; background: var(--card); border: 2px solid var(--border); border-radius: 12px; display: flex; align-items: center; justify-content: center; position: relative; }
   .crate-item img { width: 90px; height: 90px; object-fit: contain; }
   .crate-item .rar-badge { position: absolute; top: 5px; right: 5px; font-size: 9px; }
-  .crate-arrow {
-    position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--accent); z-index: 10; transform: translateX(-50%); box-shadow: 0 0 10px var(--accent);
+  .crate-arrow { position: absolute; top: 0; bottom: 0; left: 50%; width: 4px; background: var(--accent); z-index: 10; transform: translateX(-50%); box-shadow: 0 0 10px var(--accent); }
+  
+  .credits-badge { display: inline-flex; align-items: center; gap: 5px; background: rgba(245,158,11,0.2); color: #f59e0b; padding: 4px 10px; border-radius: 20px; font-weight: 800; font-size: 13px; }
+
+  .advent-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .advent-day {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 18px; position: relative; cursor: pointer; overflow: hidden;
+  }
+  .advent-day.locked { background: rgba(0,0,0,0.5); cursor: not-allowed; color: #444; }
+  .advent-day.locked::before { content: '🔒'; font-size: 24px; position: absolute; }
+  .advent-day.opened { background: rgba(16,185,129,0.2); border-color: #10b981; color: #34d399; cursor: default; }
+  .advent-day canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; border-radius: 10px; cursor: crosshair; }
+  .advent-prize-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; font-size: 10px; font-weight: 800; color: #fff; text-align: center; padding: 4px; z-index: 1; pointer-events: none; }
+
+  .skin-card.selected { box-shadow: 0 0 0 4px var(--accent), 0 0 20px var(--accent) !important; transform: scale(0.98); }
+  .select-checkbox { position: absolute; top: 10px; left: 10px; width: 20px; height: 20px; border-radius: 50%; background: rgba(0,0,0,0.5); border: 2px solid #fff; z-index: 10; display: none; }
+  .select-mode .select-checkbox { display: block; }
+  .select-checkbox.checked { background: var(--accent); border-color: var(--accent); }
+
+  #music-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: flex; align-items: center; justify-content: center; z-index: 1001; flex-direction: column; }
+  .music-player-box { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 30px; text-align: center; max-width: 400px; width: 100%; position: relative; }
+  .vinyl-disc {
+    width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, #333 30%, #111 70%);
+    margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; border: 4px solid #555;
+    box-shadow: 0 0 30px rgba(0,0,0,0.8); animation: spin 4s linear infinite; animation-play-state: paused;
+  }
+  .vinyl-disc.playing { animation-play-state: running; }
+  .vinyl-center { width: 60px; height: 60px; border-radius: 50%; background: var(--card); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .vinyl-center img { width: 100%; height: 100%; object-fit: cover; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .decor-particle {
+    position: fixed; top: -50px; z-index: 9998; pointer-events: none; opacity: 0.8;
+    transition: transform linear, opacity 1s;
   }
   
-  /* КРЕДИТЫ */
-  .credits-badge {
-    display: inline-flex; align-items: center; gap: 5px; background: rgba(245,158,11,0.2); color: #f59e0b; padding: 4px 10px; border-radius: 20px; font-weight: 800; font-size: 13px;
+  .garland {
+    position: absolute; top: -10px; left: 10%; right: 10%; height: 20px;
+    border-radius: 0 0 50% 50%;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.3), inset 0 -4px 6px rgba(0,0,0,0.2);
+    border-bottom: 3px solid #10b981;
+    background: radial-gradient(circle, #fbbf24 3px, transparent 3px) 0 0 / 30px 20px repeat-x;
+    pointer-events: none; z-index: 99;
+  }
+  .garland::before {
+    content: ''; position: absolute; top: 5px; left: 0; right: 0; height: 3px;
+    background: #ef4444; border-radius: 50%;
+  }
+  
+  .flying-char {
+    position: fixed; z-index: 9999; cursor: crosshair; pointer-events: auto;
+    transition: transform 12s linear; user-select: none; display: flex; align-items: flex-end;
+  }
+  .flying-char img { max-height: 120px; max-width: 160px; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.6)); }
+  .flying-char .fallback-emoji { font-size: 60px; display: inline-block; }
+  
+  @keyframes gift-shake {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(-10deg); }
+    75% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+  }
+  .gift-shake { animation: gift-shake 0.3s; }
+  
+  .tree-container {
+    display: flex; justify-content: center; align-items: flex-end; min-height: 400px; position: relative; margin-top: 20px;
+  }
+  .tree-image {
+    max-width: 400px; max-height: 400px; object-fit: contain; filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+  }
+  .tree-fallback {
+    width: 0; height: 0; border-left: 150px solid transparent; border-right: 150px solid transparent; border-bottom: 300px solid #10b981; position: relative;
+  }
+  .tree-fallback::after {
+    content: ''; position: absolute; top: 300px; left: -20px; width: 40px; height: 40px; background: #78350f; border-radius: 5px;
+  }
+  .ornament {
+    position: absolute; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #fff, #ef4444); box-shadow: 0 4px 10px rgba(0,0,0,0.5); display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 12px; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.5); z-index: 10;
   }
 </style>
 </head>
@@ -306,13 +340,15 @@
       <div id="nav-cfg" class="menu-item" onclick="switchAppTab('cfg')"><span class="menu-left"><i data-lucide="folder-kanban"></i> Коллекции (CFG)</span></div>
       <div id="nav-prem" class="menu-item locked-tab" onclick="switchAppTab('prem')"><span class="menu-left"><i data-lucide="crown"></i> Премиум</span><span id="prem-nav-lock"><i data-lucide="lock"></i></span></div>
       <div id="nav-rewards" class="menu-item" onclick="switchAppTab('rewards')"><span class="menu-left"><i data-lucide="gift"></i> Награды</span></div>
+      <div id="nav-advent" class="menu-item" onclick="switchAppTab('advent')"><span class="menu-left"><i data-lucide="calendar"></i> Адвент</span></div>
+      <div id="nav-tree" class="menu-item" onclick="switchAppTab('tree')"><span class="menu-left"><i data-lucide="tree-pine"></i> Ёлка (Ивент)</span></div>
       <div id="nav-sub" class="menu-item" onclick="switchAppTab('sub')"><span class="menu-left"><i data-lucide="credit-card"></i> Подписка</span></div>
       <div id="nav-upd" class="menu-item" onclick="switchAppTab('upd')"><span class="menu-left"><i data-lucide="trending-up"></i> Обновления</span></div>
     </div>
     <div><button class="btn btn-danger" style="width:100%;" onclick="logoutUser()"><i data-lucide="log-out"></i> Выйти</button></div>
   </aside>
   <main class="main-area">
-    <div class="topbar">
+    <div class="topbar" id="topbar-element">
       <div style="display:flex; align-items:center; gap:14px;"><strong id="page-title" style="font-size:18px;">Личный кабинет</strong><span id="slots-counter" class="slot-badge"><i data-lucide="layers"></i> 0 из 25</span><span id="launcher-link-badge" class="slot-badge hidden" style="color:#34d399; background:rgba(16,185,129,0.15);"><i data-lucide="link"></i> Лаунчер привязан</span></div>
       <div style="display:flex; align-items:center; gap:12px;">
         <button class="btn hidden" id="palette-btn-app" onclick="togglePalette(event)" title="Палитра"><i data-lucide="palette"></i></button>
@@ -377,6 +413,22 @@
           </select>
         </div>
       </div>
+      
+      <div class="card-panel">
+        <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="clock"></i> Время на сайте</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div>
+                <div style="font-size:13px; color:var(--sub);">Всего с момента регистрации:</div>
+                <div id="total-time" style="font-size:20px; font-weight:900; color:var(--accent);">0 ч.</div>
+            </div>
+            <div>
+                <div style="font-size:13px; color:var(--sub);">Сегодня:</div>
+                <div id="today-time" style="font-size:20px; font-weight:900; color:var(--accent);">0 м.</div>
+            </div>
+            <button class="btn" onclick="showDetailedStats()">Подробнее</button>
+        </div>
+      </div>
+
       <div class="card-panel">
         <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="eye"></i> Публичность профиля</h3>
         <label style="display:flex; align-items:center; gap:10px; cursor:pointer; font-size:14px;"><input id="profile-public-chk" type="checkbox" onchange="saveProfilePublic()" style="width:18px;height:18px;"> Разрешить другим видеть мой профиль</label>
@@ -389,117 +441,78 @@
         <div style="text-align:right; background:var(--card); padding:12px 18px; border-radius:14px; border:1px solid var(--border);"><div style="font-size:11.5px; color:var(--sub); font-weight:700;">Оценка инвентаря</div><div id="prem-inv-value" style="font-size:22px; font-weight:900; color:#34d399;">$0</div></div>
       </div>
 
-      <div class="card-panel" style="border-color:rgba(139,92,246,0.5);">
-        <h3 style="font-size:16px; margin-bottom:10px; display:flex; align-items:center; gap:8px;"><i data-lucide="image"></i> Свой фон + фильтры</h3>
-        <div id="bg-preview-wrap" class="hidden" style="margin-bottom:10px;"><img id="bg-preview" style="max-width:100%; max-height:120px; border-radius:10px; border:1px solid var(--border);"></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-          <label class="btn btn-primary" style="cursor:pointer;"><i data-lucide="upload"></i> Загрузить фон<input id="bg-upload-input" type="file" accept="image/*" style="display:none;" onchange="uploadBg(event)"></label>
-          <button class="btn btn-danger" onclick="resetBg()"><i data-lucide="trash-2"></i> Сбросить</button>
-          <button class="btn" onclick="resetBgFilters()">Сбросить фильтры</button>
+      <div class="grid-2" style="grid-template-columns: 1fr 1fr;">
+        <div class="card-panel" style="margin-bottom:0;">
+          <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="image"></i> Фон и фильтры</h3>
+          <div id="bg-preview-wrap" class="hidden" style="margin-bottom:10px;"><img id="bg-preview" style="max-width:100%; max-height:80px; border-radius:10px; border:1px solid var(--border);"></div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
+            <label class="btn btn-primary" style="cursor:pointer; font-size:12px; padding:8px 12px;"><i data-lucide="upload"></i> Фон<input id="bg-upload-input" type="file" accept="image/*" style="display:none;" onchange="uploadBg(event)"></label>
+            <button class="btn" style="font-size:12px; padding:8px 12px;" onclick="resetBg()">Сброс</button>
+          </div>
+          <h4 style="font-size:12px; color:var(--sub); margin-bottom:6px;">Фильтры фона</h4>
+          <div class="grid-2" style="gap:8px;">
+            <div><label style="font-size:10px; color:var(--sub);">Размытие</label><input id="bg-blur-range" type="range" min="0" max="20" step="0.5" style="width:100%;" oninput="updateBgFilter('blur', this.value)"></div>
+            <div><label style="font-size:10px; color:var(--sub);">Яркость</label><input id="bg-bright-range" type="range" min="0.2" max="2" step="0.05" style="width:100%;" oninput="updateBgFilter('brightness', this.value)"></div>
+          </div>
+          <h4 style="font-size:12px; color:var(--sub); margin:10px 0 6px;">Фильтры карточек</h4>
+          <div class="grid-2" style="gap:8px;">
+            <div><label style="font-size:10px; color:var(--sub);">Blur</label><input id="c-blur-range" type="range" min="0" max="10" step="0.2" style="width:100%;" oninput="updateCardFilter('blur', this.value)"></div>
+            <div><label style="font-size:10px; color:var(--sub);">Grayscale</label><input id="c-gr-range" type="range" min="0" max="1" step="0.05" style="width:100%;" oninput="updateCardFilter('grayscale', this.value)"></div>
+          </div>
         </div>
-        <h4 style="font-size:13px; color:var(--sub); margin-bottom:8px;">Фильтры фона</h4>
-        <div class="grid-4">
-          <div><label style="font-size:11px; color:var(--sub);">Размытие (<span id="lbl-bg-blur">0</span>px)</label><input id="bg-blur-range" type="range" min="0" max="20" step="0.5" style="width:100%;" oninput="updateBgFilter('blur', this.value)"></div>
-          <div><label style="font-size:11px; color:var(--sub);">Яркость (<span id="lbl-bg-bright">1.00</span>)</label><input id="bg-bright-range" type="range" min="0.2" max="2" step="0.05" style="width:100%;" oninput="updateBgFilter('brightness', this.value)"></div>
-          <div><label style="font-size:11px; color:var(--sub);">Насыщенность (<span id="lbl-bg-sat">1.00</span>)</label><input id="bg-sat-range" type="range" min="0" max="2" step="0.05" style="width:100%;" oninput="updateBgFilter('saturate', this.value)"></div>
-          <div><label style="font-size:11px; color:var(--sub);">Прозрачность (<span id="lbl-bg-op">1.00</span>)</label><input id="bg-op-range" type="range" min="0.1" max="1" step="0.05" style="width:100%;" oninput="updateBgFilter('opacity', this.value)"></div>
-          <div><label style="font-size:11px; color:var(--sub);">Затемнение оверлея (<span id="lbl-bg-ov">0.55</span>)</label><input id="bg-ov-range" type="range" min="0" max="1" step="0.05" style="width:100%;" oninput="updateBgFilter('overlay', this.value)"></div>
-        </div>
-        <h4 style="font-size:13px; color:var(--sub); margin:16px 0 8px;">Фильтры карточек скинов</h4>
-        <div class="grid-4">
-          <div><label style="font-size:11px; color:var(--sub);">Blur (<span id="lbl-c-blur">0.00</span>px)</label><input id="c-blur-range" type="range" min="0" max="10" step="0.2" style="width:100%;" oninput="updateCardFilter('blur', this.value)"></div>
-          <div><label style="font-size:11px; color:var(--sub);">Brightness (<span id="lbl-c-br">1.00</span>)</label><input id="c-br-range" type="range" min="0.2" max="2" step="0.05" style="width:100%;" oninput="updateCardFilter('brightness', this.value)"></div>
-          <div><label style="font-size:11px; color:var(--sub);">Hue (<span id="lbl-c-hue">0</span>°)</label><input id="c-hue-range" type="range" min="-180" max="180" step="5" style="width:100%;" oninput="updateCardFilter('hue', this.value)"></div>
-          <div><label style="font-size:11px; color:var(--sub);">Grayscale (<span id="lbl-c-gr">0.00</span>)</label><input id="c-gr-range" type="range" min="0" max="1" step="0.05" style="width:100%;" oninput="updateCardFilter('grayscale', this.value)"></div>
+
+        <div class="card-panel" style="margin-bottom:0;">
+          <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="palette"></i> Палитра</h3>
+          <div id="swatch-grid-prem" class="swatch-grid" style="margin-bottom:14px;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+            <input id="custom-color-input-prem" type="color" value="#6366f1" style="width:36px; height:30px; border:none; border-radius:8px; background:transparent; cursor:pointer;">
+            <button class="btn btn-primary" style="font-size:11px; padding:6px 10px;" onclick="applyCustomColorFrom('prem')">Применить</button>
+            <button class="btn" style="font-size:11px; padding:6px 10px;" onclick="saveMyColorFrom('prem')">+ В мои</button>
+          </div>
+          <h4 style="font-size:12px; color:var(--sub); margin-bottom:6px;">Мои цвета <span id="my-colors-count">(0)</span></h4>
+          <div id="my-colors-grid" class="swatch-grid"></div>
         </div>
       </div>
 
-      <div class="card-panel">
-        <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="palette"></i> Палитра интерфейса</h3>
-        <p style="font-size:12.5px; color:var(--sub); margin-bottom:10px;">Стандартные + свои цвета + HEX-выбор.</p>
-        <div id="swatch-grid-prem" class="swatch-grid" style="margin-bottom:14px;"></div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-          <input id="custom-color-input-prem" type="color" value="#6366f1" style="width:48px; height:38px; border:none; border-radius:10px; background:transparent; cursor:pointer;">
-          <button class="btn btn-primary" onclick="applyCustomColorFrom('prem')">Применить</button>
-          <button class="btn" onclick="saveMyColorFrom('prem')">+ В мои цвета</button>
-        </div>
-        <h4 style="font-size:12px; color:var(--sub); margin-bottom:6px;">Мои цвета <span id="my-colors-count">(0)</span></h4>
-        <div id="my-colors-grid" class="swatch-grid"></div>
-      </div>
-
-      <div class="card-panel">
-        <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="sparkles"></i> Живые баннеры и эффекты</h3>
-        <p style="font-size:12.5px; color:var(--sub); margin-bottom:10px;">Выбери готовый баннер или включи падающие эффекты.</p>
-        
-        <h4 style="font-size:13px; color:var(--sub); margin-bottom:8px;">Готовые баннеры</h4>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:14px;">
-            <button class="btn" onclick="applyPresetBanner('snow')">🎄 Новый год</button>
-            <button class="btn" onclick="applyPresetBanner('halloween')">🎃 Хэллоуин</button>
-            <button class="btn" onclick="applyPresetBanner('space')">🌌 Космос</button>
-            <button class="btn" onclick="applyPresetBanner('neon')">🔥 Неон</button>
-        </div>
-
-        <h4 style="font-size:13px; color:var(--sub); margin-bottom:8px;">Эффекты на фоне</h4>
+      <!-- УКРАШЕНИЕ САЙТА -->
+      <div class="card-panel" style="margin-top:16px;">
+        <h3 style="font-size:16px; margin-bottom:10px;"><i data-lucide="party-popper"></i> Украшение сайта</h3>
+        <p style="font-size:12.5px; color:var(--sub); margin-bottom:10px;">Выбери атмосферу для всего интерфейса.</p>
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn" onclick="toggleFallingEffect('snow')">❄️ Снежинки</button>
-            <button class="btn" onclick="toggleFallingEffect('leaves')">🍂 Листья</button>
-            <button class="btn" onclick="toggleFallingEffect('hearts')">💖 Сердечки</button>
+            <button class="btn" style="font-size:12px; padding:8px 12px;" onclick="setSiteDecor('none')">Без декора</button>
+            <button class="btn" style="font-size:12px; padding:8px 12px;" onclick="setSiteDecor('newyear_yes')">🎄 Новый год (с музыкой)</button>
+            <button class="btn" style="font-size:12px; padding:8px 12px;" onclick="setSiteDecor('newyear_no')">🎄 Новый год (без музыки)</button>
+            <button class="btn" style="font-size:12px; padding:8px 12px;" onclick="setSiteDecor('halloween')">🎃 Хэллоуин</button>
         </div>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-3" style="margin-top:16px;">
         <div class="card-panel">
-          <h3 style="font-size:15px; margin-bottom:12px;"><i data-lucide="sparkles"></i> Эффекты</h3>
-          <div class="prem-tool" style="margin-bottom:10px;"><h4><i data-lucide="party-popper"></i> Конфетти</h4><p>При клике на скин.</p><button class="btn" style="width:100%;" onclick="toggleEffect('confetti')">Включить</button></div>
-          <div class="prem-tool" style="margin-bottom:10px;"><h4><i data-lucide="zap"></i> Неон</h4><p>Пульсация карточек.</p><button class="btn" style="width:100%;" onclick="toggleEffect('neon')">Включить</button></div>
-          <div class="prem-tool"><h4><i data-lucide="award"></i> Золото</h4><p>Золотая рамка.</p><button class="btn" style="width:100%;" onclick="toggleEffect('gold')">Включить</button></div>
+          <h3 style="font-size:15px; margin-bottom:12px;"><i data-lucide="wrench"></i> Инструменты</h3>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premApplyAllStatTrak()">StatTrak™ всем</button>
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premApplyAllFactoryNew()">Всем FN</button>
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premRemoveDuplicates()">Удалить дубли</button>
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premCheckIntegrity()">Проверить целостность</button>
+          </div>
         </div>
 
         <div class="card-panel">
-          <h3 style="font-size:15px; margin-bottom:12px;"><i data-lucide="wrench"></i> Глобальный тюнинг</h3>
-          <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn" onclick="premApplyAllStatTrak()">StatTrak™ всем</button>
-            <button class="btn" onclick="premApplyAllFactoryNew()">Всем FN</button>
-            <button class="btn" onclick="premRandomizeSeeds()">Рандом Seed</button>
-            <button class="btn" onclick="premApplyAllTag()">Общий NameTag</button>
+          <h3 style="font-size:15px; margin-bottom:12px;"><i data-lucide="sparkles"></i> Генераторы</h3>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premAddRandomSkin()">Случайный</button>
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premLoadTop5()">Топ-5</button>
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premLoadAllKnives()">Все ножи</button>
+            <button class="btn" style="font-size:12px; padding:8px;" onclick="premLoadAllGloves()">Все перчатки</button>
           </div>
-          <h4 style="font-size:13px; color:var(--sub); margin:14px 0 8px;">Команды CT/T</h4>
-          <div class="grid-2" style="gap:8px;">
-            <button class="btn" onclick="premAutoSplitTeams()">Авто CT/T</button>
-            <button class="btn" onclick="premApplyAllStickers('4x Titan')">4x Titan</button>
-            <button class="btn" onclick="premAllCT()">Все CT</button>
-            <button class="btn" onclick="premAllT()">Все T</button>
-          </div>
-          <h4 style="font-size:13px; color:var(--sub); margin:14px 0 8px;">Дубли и очистка</h4>
-          <div class="grid-2" style="gap:8px;">
-            <div style="display:flex; gap:6px; grid-column:1/-1;"><input id="bulk-count-input" class="input" type="number" min="1" max="50" value="1" style="flex:1;"><button class="btn" onclick="bulkDuplicateLast()">Размножить</button></div>
-            <button class="btn" onclick="premRemoveDuplicates()">Удалить дубли</button>
-            <button class="btn" onclick="premCheckIntegrity()">Проверить целостность</button>
-          </div>
-          <h4 style="font-size:13px; color:var(--sub); margin:14px 0 8px;">Генераторы</h4>
-          <div class="grid-2" style="gap:8px;">
-            <button class="btn" onclick="premAddRandomSkin()">Случайный</button>
-            <button class="btn" onclick="premLoadTop5()">Топ-5</button>
-            <button class="btn" onclick="premLoadAllKnives()">Все ножи</button>
-            <button class="btn" onclick="premLoadAllGloves()">Все перчатки</button>
-            <button class="btn" style="grid-column:1/-1;" onclick="premLoadRandomByRarity()">По редкости</button>
-          </div>
-          <h4 style="font-size:13px; color:var(--sub); margin:14px 0 8px;">Снапшоты</h4>
-          <div class="grid-2" style="gap:8px;">
-            <button class="btn" onclick="saveSnapshot()">Сохранить снапшот</button>
-            <button class="btn" onclick="loadLastSnapshot()">Восстановить</button>
-          </div>
-          <h4 style="font-size:13px; color:var(--sub); margin:14px 0 8px;">Горячие клавиши</h4>
-          <p style="font-size:11.5px; color:var(--sub); margin-bottom:8px;">T — тема, P — палитра, I — инвентарь, ESC — закрыть</p>
-          <button id="hotkeys-btn" class="btn" style="width:100%;" onclick="toggleHotkeys()">Включить</button>
         </div>
 
         <div class="card-panel">
           <h3 style="font-size:15px; margin-bottom:12px;"><i data-lucide="bar-chart-2"></i> Статистика</h3>
-          <div id="stats-display" style="font-size:13px; color:var(--sub); line-height:1.7;">—</div>
-          <button class="btn btn-primary" style="width:100%; margin-top:12px;" onclick="openCatalogWeapons()">Добавить предмет</button>
-          <button class="btn" style="width:100%; margin-top:8px;" onclick="saveCurrentToCfg()">Сохранить в CFG</button>
-          <button id="btn-clear-inv" class="btn btn-danger hidden" style="width:100%; margin-top:8px;" onclick="clearAllInventory()">Очистить инвентарь</button>
+          <div id="stats-display" style="font-size:12px; color:var(--sub); line-height:1.5;">—</div>
+          <button class="btn btn-primary" style="width:100%; margin-top:10px; font-size:12px; padding:8px;" onclick="openCatalogWeapons()">Добавить предмет</button>
+          <button class="btn" style="width:100%; margin-top:6px; font-size:12px; padding:8px;" onclick="saveCurrentToCfg()">Сохранить в CFG</button>
+          <button id="btn-clear-inv" class="btn btn-danger hidden" style="width:100%; margin-top:6px; font-size:12px; padding:8px;" onclick="clearAllInventory()">Очистить инвентарь</button>
         </div>
       </div>
     </div>
@@ -511,27 +524,45 @@
                 <p style="font-size:14px; color:var(--sub);">Открывай ежедневные подарки и крути рулетку.</p>
             </div>
             <div class="credits-badge">
-                <i data-lucide="coins"></i> <span id="credits-balance">100</span> кредитов
+                <i data-lucide="coins"></i> <span id="credits-balance">0</span> кредитов
             </div>
         </div>
         <div class="grid-2">
             <div class="card-panel">
-                <h3 style="font-size:16px; margin-bottom:10px;">Адвент-Календарь</h3>
-                <div style="display:grid; grid-template-columns:repeat(5, 1fr); gap:8px;">
-                    <button class="btn" style="aspect-ratio:1;" onclick="showToast('Вы получили подписку на 1 день!')">1</button>
-                    <button class="btn" style="aspect-ratio:1;" onclick="showToast('Вы получили скин AK-47 | Redline!')">2</button>
-                    <button class="btn" style="aspect-ratio:1;" onclick="showToast('Пусто')">3</button>
-                    <button class="btn" style="aspect-ratio:1;" onclick="showToast('Вы получили 100 кредитов!')">4</button>
-                    <button class="btn" style="aspect-ratio:1;" onclick="showToast('Вы получили подписку на 3 дня!')">5</button>
-                </div>
-            </div>
-            <div class="card-panel">
                 <h3 style="font-size:16px; margin-bottom:10px;">Рулетка Скинов</h3>
                 <p style="font-size:13px; color:var(--sub); margin-bottom:10px;">Крути и выбивай скины.</p>
                 <button class="btn btn-primary" style="width:100%; margin-bottom:10px;" onclick="openCrateModal()">Крутить (50 кредитов)</button>
-                <h3 style="font-size:16px; margin-bottom:10px; margin-top:20px;">Колесо Фортуны</h3>
+            </div>
+            <div class="card-panel">
+                <h3 style="font-size:16px; margin-bottom:10px;">Колесо Фортуны</h3>
                 <p style="font-size:13px; color:var(--sub); margin-bottom:10px;">Крути колесо и получай призы.</p>
                 <button class="btn btn-primary" style="width:100%;" onclick="openWheelModal()">Крутить колесо (20 кредитов)</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="tab-advent" class="hidden">
+        <div class="card-panel">
+            <h2 style="font-size:20px; margin-bottom:10px;">🎄 Адвент-Календарь</h2>
+            <p style="font-size:14px; color:var(--sub);">Зажми ЛКМ и стирай защитный слой, чтобы получить приз!</p>
+        </div>
+        <div class="card-panel">
+            <div id="advent-grid" class="advent-grid"></div>
+        </div>
+    </div>
+
+    <div id="tab-tree" class="hidden">
+        <div class="card-panel">
+            <h2 style="font-size:20px; margin-bottom:10px;">🎄 Новогодняя Ёлка</h2>
+            <p style="font-size:14px; color:var(--sub);">Выполняй задания и вешай свои шары на ёлку!</p>
+            <div class="tree-container" id="tree-container">
+                <img class="tree-image" id="tree-img" src="img/tree.png" onerror="this.style.display='none'; document.getElementById('tree-fallback-el').style.display='block';" alt="">
+                <div class="tree-fallback" id="tree-fallback-el" style="display:none;"></div>
+            </div>
+            <div id="tree-ornaments" style="position:relative; width:100%; height:0;"></div>
+            <div style="margin-top:20px;">
+                <h3 style="font-size:16px; margin-bottom:10px;">Задания (Скоро)</h3>
+                <p style="font-size:13px; color:var(--sub);">Стреляй по Санте, чтобы получить шары!</p>
             </div>
         </div>
     </div>
@@ -541,6 +572,8 @@
         <button class="btn" onclick="showMyInventory()">Мой инвентарь</button>
         <button class="btn" onclick="openCatalogWeapons()">Добавить предмет</button>
         <button class="btn" onclick="saveCurrentToCfg()">Сохранить в CFG</button>
+        <button id="btn-select-mode" class="btn" onclick="toggleSelectMode()">Выделить</button>
+        <button id="btn-delete-selected" class="btn btn-danger hidden" onclick="deleteSelectedSkins()">Удалить выбранные</button>
       </div>
 
       <div id="inv-controls" class="toolbar hidden">
@@ -552,8 +585,6 @@
             <option value="rarity">По редкости</option>
             <option value="name">По алфавиту</option>
         </select>
-        <button class="btn" onclick="rouletteRandomSkin()"><i data-lucide="dices"></i> Рулетка</button>
-        <button class="btn btn-danger" onclick="removeTrashItems()"><i data-lucide="trash-2"></i> Удалить Ширпотреб</button>
       </div>
 
       <div id="inv-mode-my">
@@ -587,7 +618,7 @@
 
       <div id="inv-mode-skins" class="hidden">
         <div class="toolbar">
-          <button class="btn" onclick="renderWeaponsGrid()">Назад</button>
+          <button class="btn" onclick="backToWeapons()">Назад</button>
           <h3 id="selected-weapon-title" style="font-size:16px; font-weight:800;">Desert Eagle</h3>
           <select id="rarity-filter" class="input" style="max-width:220px;" onchange="resetSkinsPage()">
             <option value="all">Все редкости</option>
@@ -609,7 +640,17 @@
     </div>
 
     <div id="tab-cfg" class="hidden">
-      <div class="toolbar"><h3 style="font-size:16px; font-weight:800;">Коллекции (CFG)</h3><button class="btn btn-primary" onclick="saveCurrentToCfg()">Создать CFG</button></div>
+      <div class="toolbar" style="justify-content:space-between;">
+        <h3 style="font-size:16px; font-weight:800;">Коллекции (CFG)</h3>
+        <div style="display:flex; gap:10px;">
+            <button class="btn btn-primary" onclick="exportCfg()">Экспорт CFG</button>
+            <label class="btn btn-primary" style="cursor:pointer;">Загрузить CFG<input type="file" accept=".json" style="display:none;" onchange="importCfg(event)"></label>
+            <button class="btn btn-danger" onclick="deleteAllCfgs()">Удалить все CFG</button>
+        </div>
+      </div>
+      <div class="toolbar" style="margin-bottom:10px;">
+        <input id="cfg-search" class="input" style="max-width:300px;" placeholder="Поиск в CFG..." oninput="renderCfgList()">
+      </div>
       <div id="cfg-list" class="grid-3"></div>
     </div>
 
@@ -651,7 +692,40 @@
   </main>
 </div>
 
-<!-- Модальное окно Колеса Фортуны -->
+<!-- Модальное окно Музыки -->
+<div id="music-modal" class="hidden">
+    <div class="music-player-box">
+        <h2 id="music-title" style="font-size:20px; margin-bottom:15px;">Music Kit</h2>
+        <div id="vinyl" class="vinyl-disc">
+            <div class="vinyl-center">
+                <i data-lucide="music" style="width:24px; height:24px; color:var(--accent);"></i>
+            </div>
+        </div>
+        <audio id="audio-player" controls style="width:100%; margin-bottom:15px;"></audio>
+        <label class="btn btn-primary" style="width:100%; cursor:pointer; margin-bottom:10px;">
+            <i data-lucide="upload"></i> Загрузить свой MP3
+            <input type="file" accept="audio/*" style="display:none;" onchange="loadCustomAudio(event)">
+        </label>
+        <button class="btn" style="width:100%;" onclick="closeMusicModal()">Закрыть</button>
+    </div>
+</div>
+
+<!-- Модальное окно Статистики -->
+<div id="stats-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+        <h2 style="font-size:20px; margin-bottom:15px;">Подробная статистика</h2>
+        <div style="font-size:14px; color:var(--sub); line-height:1.8;">
+            <p><b>Регистрация:</b> <span id="stat-reg-date">—</span></p>
+            <p><b>Всего времени:</b> <span id="stat-total-time">—</span></p>
+            <p><b>Сегодня:</b> <span id="stat-today-time">—</span></p>
+            <p><b>Скинов в инвентаре:</b> <span id="stat-skins">—</span></p>
+            <p><b>Кредитов:</b> <span id="stat-credits">—</span></p>
+        </div>
+        <button class="btn" style="width:100%; margin-top:20px;" onclick="closeStatsModal()">Закрыть</button>
+    </div>
+</div>
+
+<!-- Модальное окно Колеса -->
 <div id="wheel-modal" class="hidden">
     <div class="wheel-box">
         <h2 style="font-size:20px; margin-bottom:20px;">Колесо Фортуны</h2>
@@ -665,7 +739,7 @@
     </div>
 </div>
 
-<!-- Модальное окно Кейса (Скины) -->
+<!-- Модальное окно Кейса -->
 <div id="crate-modal" class="hidden">
     <h2 style="color:#fff; margin-bottom:20px;">Рулетка Скинов</h2>
     <div class="crate-box">
@@ -677,15 +751,14 @@
     <button class="btn" style="width:200px; margin-top:10px;" onclick="closeCrateModal()">Закрыть</button>
 </div>
 
+<!-- Модальное окно Баннера -->
 <div id="banner-modal" class="modal-backdrop hidden">
   <div class="modal-box" style="max-width:600px;">
     <h2 style="font-size:20px; margin-bottom:14px;">Выбор баннера</h2>
-    
     <div style="display:flex; gap:10px; margin-bottom:16px; border-bottom:1px solid var(--border); padding-bottom:10px;">
         <button id="tab-btn-custom" class="btn" style="flex:1; border-radius:10px;" onclick="switchBannerTab('custom')">Свой баннер</button>
         <button id="tab-btn-presets" class="btn" style="flex:1; border-radius:10px;" onclick="switchBannerTab('presets')">Готовые баннеры</button>
     </div>
-
     <div id="banner-tab-custom">
         <p style="font-size:13px; color:var(--sub); margin-bottom:10px;">Загрузите свое изображение (до 3 МБ).</p>
         <label class="btn btn-primary" style="cursor:pointer; width:100%;">
@@ -694,7 +767,6 @@
         </label>
         <div id="banner-preview-custom" style="margin-top:14px; text-align:center;"></div>
     </div>
-
     <div id="banner-tab-presets" class="hidden">
         <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:12px;">
             <div class="prem-tool" style="cursor:pointer;" onclick="applyPresetBanner('snow')">
@@ -715,9 +787,41 @@
             </div>
         </div>
     </div>
-
     <button class="btn" style="width:100%; margin-top:18px;" onclick="closeBannerModal()">Закрыть</button>
   </div>
+</div>
+
+<!-- Модальное окно Подарка (Санта) -->
+<div id="gift-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;">
+        <div id="gift-box-container" style="position:relative; width:150px; height:150px; margin:0 auto; cursor:pointer;" onclick="hitGiftBox()">
+            <img id="gift-img" src="img/gift.png" style="width:100%; height:100%; object-fit:contain; transition:transform 0.3s;" onerror="this.style.display='none'; document.getElementById('gift-emoji').style.display='block';" alt="">
+            <div id="gift-emoji" style="display:none; font-size:100px;">🎁</div>
+        </div>
+        <p id="gift-hint" style="font-size:14px; color:var(--sub); margin-top:10px;">Ударь 5 раз!</p>
+        <div id="gift-reward" class="hidden">
+            <h2 style="font-size:24px; color:var(--accent); margin-bottom:10px;">Вы выиграли!</h2>
+            <p id="gift-reward-text" style="font-size:18px; font-weight:800; margin-bottom:20px;"></p>
+            <button class="btn btn-primary" style="width:100%;" onclick="closeGiftModal()">Забрать</button>
+        </div>
+    </div>
+</div>
+
+<!-- Модальное окно Тыквы (Ведьма) -->
+<div id="pumpkin-modal" class="modal-backdrop hidden">
+    <div class="modal-box" style="text-align:center;">
+        <div id="pumpkin-target" class="pumpkin-hit" style="display:inline-block; cursor:pointer; position:relative;" onclick="hitPumpkin()">
+            <img id="pumpkin-img" src="img/pumpkin.png" style="max-width:150px; max-height:150px;" onerror="this.style.display='none'; document.getElementById('pumpkin-emoji').style.display='block';" alt="">
+            <div id="pumpkin-emoji" style="display:none; font-size:120px;">🎃</div>
+        </div>
+        <p id="pumpkin-hint" style="font-size:14px; color:var(--sub); margin-top:10px;">Ударь 5 раз!</p>
+        <div id="pumpkin-reward" class="hidden">
+            <div id="flash-effect" style="position:fixed;inset:0;background:#fff;z-index:10001;opacity:0;pointer-events:none;transition:opacity 0.2s;"></div>
+            <h2 style="font-size:24px; color:#f59e0b; margin-bottom:10px;">Тыква взорвалась!</h2>
+            <p id="pumpkin-reward-text" style="font-size:18px; font-weight:800; margin-bottom:20px;"></p>
+            <button class="btn btn-primary" style="width:100%;" onclick="closePumpkinModal()">ОК</button>
+        </div>
+    </div>
 </div>
 
 <div id="account-modal" class="modal-backdrop hidden">
@@ -787,8 +891,8 @@
 </div>
 
 <script>
-const WORKER_BASE = "https://workers.dev";
-const API_BASE = "https://githubusercontent.com";
+const WORKER_BASE = "https://skinglide.redixtumba.workers.dev";
+const API_BASE = "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/api/en/";
 const GOOGLE_CLIENT_ID = "https://googleusercontent.com";
 const ACCENTS = ["default", "emerald", "ruby", "gold", "blue", "pink", "orange", "teal"];
 const MY_COLORS_KEY = "skinglide_my_colors";
@@ -820,7 +924,7 @@ document.addEventListener('mouseleave', () => {
     if (img) img.style.transform = `rotateX(0deg) rotateY(0deg) scale(1)`;
 });
 
-function makeArtSvg(title, sub, c1, c2) { return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://w3.org" width="220" height="140" viewBox="0 0 220 140"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="12" y="16" width="196" height="108" rx="18" fill="url(#g)" fill-opacity="0.22" stroke="${c1}" stroke-width="2"/><text x="110" y="42" font-family="Segoe UI,sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">${(title||"CS2").slice(0,18)}</text><text x="110" y="114" font-family="Segoe UI,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">${(sub||"").slice(0,22)}</text></svg>`); }
+function makeArtSvg(title, sub, c1, c2) { return "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="220" height="140" viewBox="0 0 220 140"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect x="12" y="16" width="196" height="108" rx="18" fill="url(#g)" fill-opacity="0.22" stroke="${c1}" stroke-width="2"/><text x="110" y="42" font-family="Segoe UI,sans-serif" font-size="13" font-weight="bold" fill="#ffffff" text-anchor="middle">${(title||"CS2").slice(0,18)}</text><text x="110" y="114" font-family="Segoe UI,sans-serif" font-size="11" fill="#cbd5e1" text-anchor="middle">${(sub||"").slice(0,22)}</text></svg>`); }
 
 const RARITY_STYLES = { "Контрабанда": "linear-gradient(180deg, #b45309, #78350f)", "Тайное": "linear-gradient(180deg, #dc2626, #7f1d1d)", "Засекреченное": "linear-gradient(180deg, #c026d3, #701a75)", "Запрещённое": "linear-gradient(180deg, #7c3aed, #4c1d95)", "Армейское": "linear-gradient(180deg, #2563eb, #1e3a8a)", "Промышленное": "linear-gradient(180deg, #0284c7, #0c4a6e)", "Ширпотреб": "linear-gradient(180deg, #64748b, #334155)" };
 const EN_TO_RU_RARITY = { "Contraband": "Контрабанда", "Covert": "Тайное", "Extraordinary": "Тайное", "Master": "Тайное", "Superior": "Засекреченное", "Exceptional": "Запрещённое", "Distinguished": "Армейское", "Classified": "Засекреченное", "Restricted": "Запрещённое", "Mil-Spec Grade": "Армейское", "Industrial Grade": "Промышленное", "Consumer Grade": "Ширпотреб" };
@@ -842,9 +946,11 @@ const CATALOG_ITEMS = [
 let dbSkins = [], dbBaseWeapons = new Map(), dbExtras = { agent_ct: [], agent_t: [], crates: [], stickers: [], keychains: [], patches: [], collectibles: [], graffiti: [], music: [], chickens: [] };
 
 dbExtras.chickens = [
-    { weapon: "Курица", skin: "Обычная", rarity: "Ширпотреб", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3C/svg%3E" },
-    { weapon: "Курица", skin: "Золотая", rarity: "Тайное", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3Ctext x='110' y='120' font-size='12' fill='gold' text-anchor='middle'%3EGOLD%3C/text%3E%3C/svg%3E" },
-    { weapon: "Курица", skin: "С ножом", rarity: "Засекреченное", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3Ctext x='110' y='120' font-size='12' fill='%23fff' text-anchor='middle'%3EKNIFE%3C/text%3E%3C/svg%3E" }
+    { id: "chicken_normal", weapon: "Курица", skin: "Обычная", rarity: "Ширпотреб", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23fff'/%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3C/svg%3E" },
+    { id: "chicken_gold", weapon: "Курица", skin: "Золотая", rarity: "Тайное", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23ffd700'/%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3Ctext x='110' y='120' font-size='14' fill='%23000' text-anchor='middle'%3EGOLD%3C/text%3E%3C/svg%3E" },
+    { id: "chicken_knife", weapon: "Курица", skin: "С ножом", rarity: "Засекреченное", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23fff'/%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3Ctext x='110' y='120' font-size='14' fill='%23f00' text-anchor='middle'%3EKNIFE%3C/text%3E%3C/svg%3E" },
+    { id: "chicken_hat", weapon: "Курица", skin: "В шляпе", rarity: "Запрещённое", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23fff'/%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3Ctext x='110' y='120' font-size='14' fill='%23000' text-anchor='middle'%3EHAT%3C/text%3E%3C/svg%3E" },
+    { id: "chicken_newyear", weapon: "Курица", skin: "Новогодняя", rarity: "Контрабанда", img: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='140'%3E%3Crect width='220' height='140' fill='%23f00'/%3E%3Ctext x='110' y='70' font-size='60' text-anchor='middle'%3E🐔%3C/text%3E%3Ctext x='110' y='120' font-size='14' fill='%23fff' text-anchor='middle'%3ENEW YEAR%3C/text%3E%3C/svg%3E" }
 ];
 
 function getRealItemsForCatalog(catItem) {
@@ -920,6 +1026,12 @@ let activeEffects = { confetti: false, neon: false, gold: false };
 let appState = defaultAppState();
 let _saveDebounce = null;
 let hotkeysOn = false;
+let selectedSkinIndices = new Set();
+let decorInterval = null;
+let flyingInterval = null;
+let pumpkinHits = 0;
+let giftHits = 0;
+let bgMusic = null;
 
 setTimeout(() => {
     const banner = document.getElementById('welcome-banner');
@@ -928,6 +1040,271 @@ setTimeout(() => {
         if (banner) banner.classList.remove('show');
     }, 3000);
 }, 300);
+
+// ЗВУКИ И МУЗЫКА
+function playBells() {
+    const audio = new Audio('sounds/bells.mp3');
+    audio.volume = 0.6;
+    audio.play().catch(()=>{});
+}
+function playSantaLaugh() {
+    const audio = new Audio('sounds/santa_laugh.mp3');
+    audio.volume = 0.8;
+    audio.play().catch(()=>{});
+}
+function playWitchLaugh() {
+    const audio = new Audio('sounds/witch_laugh.mp3');
+    audio.volume = 0.8;
+    audio.play().catch(()=>{});
+}
+function speakSanta() {
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance("Ho ho ho! Merry Christmas!");
+        utt.lang = 'en-US';
+        utt.pitch = 0.1;
+        utt.rate = 0.8;
+        window.speechSynthesis.speak(utt);
+    }
+}
+function speakWitch() {
+    if (window.speechSynthesis) {
+        window.speechSynthesis.cancel();
+        const utt = new SpeechSynthesisUtterance("Hee hee hee!");
+        utt.lang = 'en-US';
+        utt.pitch = 1.5;
+        utt.rate = 1.1;
+        window.speechSynthesis.speak(utt);
+    }
+}
+
+// УКРАШЕНИЕ САЙТА
+function setSiteDecor(type) {
+    document.body.classList.remove('decor-newyear', 'decor-halloween');
+    document.querySelectorAll('.decor-particle, .garland, .flying-char').forEach(el => el.remove());
+    if (decorInterval) clearInterval(decorInterval);
+    if (flyingInterval) clearInterval(flyingInterval);
+    if (bgMusic) { bgMusic.pause(); bgMusic = null; }
+    
+    if (type === 'none') {
+        appState.siteDecor = 'none';
+        saveState(); return;
+    }
+    
+    if (type === 'newyear_yes' || type === 'newyear_no') {
+        document.body.classList.add('decor-newyear');
+        
+        // Музыка
+        if (type === 'newyear_yes') {
+            if (!bgMusic) {
+                bgMusic = new Audio('sounds/last_christmas.mp3');
+                bgMusic.volume = 0.3;
+                bgMusic.loop = true;
+                bgMusic.play().catch(()=>{});
+            }
+        }
+        
+        // Гирлянда
+        const garland = document.createElement('div');
+        garland.className = 'garland';
+        document.body.appendChild(garland);
+        
+        // Снежинки
+        decorInterval = setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'decor-particle';
+            p.style.cssText = `left:${Math.random()*100}vw; font-size:${Math.random()*20+15}px; transition-duration: ${Math.random()*3+2}s;`;
+            p.innerText = ['❄️', '🎄', '🎁', '✨', '🔔'][Math.floor(Math.random()*5)];
+            document.body.appendChild(p);
+            requestAnimationFrame(() => {
+                p.style.transform = `translateY(110vh) rotate(${Math.random()*360}deg)`;
+                p.style.opacity = '0';
+            });
+            setTimeout(() => p.remove(), 5000);
+        }, 300);
+        
+        // Санта
+        flyingInterval = setInterval(() => {
+            if (Math.random() > 0.3) return;
+            
+            if (bgMusic) bgMusic.volume = 0.05; // Затихает
+            playBells();
+            playSantaLaugh();
+            speakSanta();
+            
+            const santa = document.createElement('div');
+            santa.className = 'flying-char';
+            santa.style.top = `${Math.random()*60+10}vh`;
+            santa.style.left = '-200px';
+            santa.innerHTML = `<img src="img/santa.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" alt=""><span class="fallback-emoji" style="display:none;">🎅🛷</span>`;
+            document.body.appendChild(santa);
+            santa.onclick = (e) => { e.stopPropagation(); openGiftModal(); santa.remove(); };
+            requestAnimationFrame(() => {
+                santa.style.transform = `translateX(120vw)`;
+            });
+            setTimeout(() => {
+                santa.remove();
+                if (bgMusic) bgMusic.volume = 0.3; // Возвращается
+            }, 12000);
+        }, 20000);
+        
+    }
+    
+    if (type === 'halloween') {
+        document.body.classList.add('decor-halloween');
+        
+        if (!bgMusic) {
+            bgMusic = new Audio('sounds/halloween_bg.mp3');
+            bgMusic.volume = 0.3;
+            bgMusic.loop = true;
+            bgMusic.play().catch(()=>{});
+        }
+        
+        decorInterval = setInterval(() => {
+            const p = document.createElement('div');
+            p.className = 'decor-particle';
+            p.style.cssText = `left:${Math.random()*100}vw; font-size:${Math.random()*20+15}px; transition-duration: ${Math.random()*3+2}s;`;
+            p.innerText = ['🎃', '🦇', '👻', '🕷️'][Math.floor(Math.random()*4)];
+            document.body.appendChild(p);
+            requestAnimationFrame(() => {
+                p.style.transform = `translateY(110vh) rotate(${Math.random()*360}deg)`;
+                p.style.opacity = '0';
+            });
+            setTimeout(() => p.remove(), 5000);
+        }, 300);
+        
+        // Ведьма
+        flyingInterval = setInterval(() => {
+            if (Math.random() > 0.3) return;
+            
+            if (bgMusic) bgMusic.volume = 0.05;
+            playWitchLaugh();
+            speakWitch();
+            
+            const witch = document.createElement('div');
+            witch.className = 'flying-char';
+            witch.style.top = `${Math.random()*60+10}vh`;
+            witch.style.left = '-150px';
+            witch.innerHTML = `<img src="img/witch.png" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" alt=""><span class="fallback-emoji" style="display:none;">🧙‍♀️</span>`;
+            document.body.appendChild(witch);
+            witch.onclick = (e) => { 
+                e.stopPropagation(); 
+                witch.remove(); 
+                dropPumpkin(); 
+            };
+            requestAnimationFrame(() => {
+                witch.style.transform = `translateX(110vw)`;
+            });
+            setTimeout(() => {
+                witch.remove();
+                if (bgMusic) bgMusic.volume = 0.3;
+            }, 10000);
+        }, 20000);
+    }
+    
+    appState.siteDecor = type;
+    saveState();
+}
+
+// Подарок (Санта)
+function openGiftModal() {
+    giftHits = 0;
+    document.getElementById('gift-modal').classList.remove('hidden');
+    document.getElementById('gift-box-container').style.display = 'block';
+    document.getElementById('gift-box-container').style.transform = 'scale(1) rotate(0deg)';
+    document.getElementById('gift-hint').classList.remove('hidden');
+    document.getElementById('gift-reward').classList.add('hidden');
+}
+function hitGiftBox() {
+    if (giftHits >= 5) return;
+    giftHits++;
+    
+    const box = document.getElementById('gift-box-container');
+    box.classList.add('gift-shake');
+    setTimeout(() => box.classList.remove('gift-shake'), 300);
+    
+    if (giftHits === 5) {
+        document.getElementById('gift-hint').classList.add('hidden');
+        
+        // Анимация взрыва коробки
+        box.style.transform = 'scale(2) rotate(180deg)';
+        box.style.opacity = '0';
+        
+        const flash = document.getElementById('flash-effect') || document.createElement('div');
+        flash.id = 'flash-effect';
+        flash.style.cssText = 'position:fixed;inset:0;background:#fff;z-index:10001;opacity:0;pointer-events:none;transition:opacity 0.2s;';
+        document.body.appendChild(flash);
+        flash.style.opacity = '1';
+        
+        setTimeout(() => {
+            flash.style.opacity = '0';
+            document.getElementById('gift-reward').classList.remove('hidden');
+            
+            const rewards = ['100 кредитов', '500 кредитов', 'Подписка на 1 день', 'Подписка на 3 дня', 'Скин AWP'];
+            const prize = rewards[Math.floor(Math.random() * rewards.length)];
+            document.getElementById('gift-reward-text').innerText = prize;
+            
+            if (prize.includes('кредитов')) {
+                appState.credits += parseInt(prize);
+            } else if (prize.includes('Подписка')) {
+                appState.isBeta = true; appState.days += parseInt(prize.match(/\d+/)[0]);
+            } else if (prize === 'Скин AWP') {
+                appState.inv.push({ weapon: "AWP", skin: "Dragon Lore", rarity: "Тайное", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/awp_dragon_lore.png", wear: "FN", float: "0.01", seed: 1, team: "BOTH", sticker: "", tag: "", stattrak: false, defindex: 9, paint_index: 344 });
+            }
+            updateCreditsUI(); updateDashboardUI(); saveState();
+        }, 500);
+    }
+}
+function closeGiftModal() {
+    document.getElementById('gift-modal').classList.add('hidden');
+    const box = document.getElementById('gift-box-container');
+    box.style.display = 'block';
+    box.style.transform = 'scale(1)';
+    box.style.opacity = '1';
+}
+
+// Тыква (Ведьма)
+function dropPumpkin() {
+    pumpkinHits = 0;
+    document.getElementById('pumpkin-modal').classList.remove('hidden');
+    document.getElementById('pumpkin-target').style.display = 'inline-block';
+    document.getElementById('pumpkin-hint').classList.remove('hidden');
+    document.getElementById('pumpkin-reward').classList.add('hidden');
+}
+function hitPumpkin() {
+    if (pumpkinHits >= 5) return;
+    pumpkinHits++;
+    
+    const target = document.getElementById('pumpkin-target');
+    target.classList.add('pumpkin-hit');
+    setTimeout(() => target.classList.remove('pumpkin-hit'), 300);
+    
+    if (pumpkinHits === 5) {
+        document.getElementById('pumpkin-hint').classList.add('hidden');
+        const flash = document.getElementById('flash-effect');
+        flash.style.opacity = '1';
+        setTimeout(() => {
+            flash.style.opacity = '0';
+            target.style.display = 'none';
+            document.getElementById('pumpkin-reward').classList.remove('hidden');
+            
+            const rewards = ['50 кредитов', '150 кредитов', 'Подписка 1 день'];
+            const prize = rewards[Math.floor(Math.random() * rewards.length)];
+            document.getElementById('pumpkin-reward-text').innerText = prize;
+            
+            if (prize.includes('кредитов')) {
+                appState.credits += parseInt(prize);
+            } else if (prize.includes('Подписка')) {
+                appState.isBeta = true; appState.days += 1;
+            }
+            updateCreditsUI(); updateDashboardUI(); saveState();
+        }, 300);
+    }
+}
+function closePumpkinModal() {
+    document.getElementById('pumpkin-modal').classList.add('hidden');
+}
+
 
 // КОЛЕСО ФОРТУНЫ
 let wheelSpinning = false;
@@ -970,7 +1347,6 @@ function spinWheel() {
             appState.isBeta = true; appState.days = 3;
             updateDashboardUI();
         } else if (prize !== 'Пусто') {
-            // Добавить скин в инвентарь (упрощенно)
             appState.inv.push({ weapon: "AWP", skin: "Dragon Lore", rarity: "Тайное", img: "https://raw.githubusercontent.com/ByMykel/CSGO-API/main/public/images/skins/awp_dragon_lore.png", wear: "FN", float: "0.01", seed: 1, team: "BOTH", sticker: "", tag: "", stattrak: false, defindex: 9, paint_index: 344 });
             saveState(); updateDashboardUI();
         }
@@ -1020,21 +1396,16 @@ function spinCrate() {
     const resultEl = document.getElementById('crate-result');
     resultEl.innerText = 'Крутится...';
     
-    // Выбираем случайный скин
     const items = dbSkins.length > 0 ? dbSkins : [{ weapon: "AWP", skin: "Dragon Lore", rarity: "Тайное", img: "" }];
     const wonItem = items[Math.floor(Math.random() * items.length)];
     
-    // Смещаем на 30-й элемент (примерно центр)
-    const offset = 30 * 130; // 30 * (ширина + отступ)
-    
-    // Устанавливаем переход
+    const offset = 30 * 130;
     container.style.transition = 'transform 4s cubic-bezier(0.1, 0.8, 0.2, 1)';
     container.style.transform = `translateX(-${offset}px)`;
     
     setTimeout(() => {
         resultEl.innerText = `Вы выиграли: ${wonItem.weapon} | ${wonItem.skin}!`;
         
-        // Добавляем в инвентарь
         const co = CATALOG_ITEMS.find(x => x.id.toLowerCase() === wonItem.weapon.toLowerCase());
         appState.inv.push({
             defindex: co?.defindex || 7, paint_index: wonItem.paint_index || 0,
@@ -1045,12 +1416,169 @@ function spinCrate() {
         saveState(); updateDashboardUI();
         crateSpinning = false;
         
-        // Сброс для следующего раза
         setTimeout(() => {
             container.style.transition = 'none';
             container.style.transform = 'translateX(0)';
         }, 1000);
     }, 4100);
+}
+
+// АДВЕНТ (Скретч-Карта)
+function renderAdvent() {
+    const grid = document.getElementById('advent-grid');
+    if (!grid) return;
+    grid.innerHTML = '';
+    
+    const today = new Date();
+    let currentDay = today.getDate(); 
+    
+    // Жёстко фиксируем на 9 декабря (как просил)
+    if (today.getMonth() === 11) { // Декабрь
+        currentDay = Math.min(currentDay, 9); // Разрешаем до 9-го числа
+    } else {
+        currentDay = 9;
+    }
+    
+    const openedDays = JSON.parse(localStorage.getItem('skinglide_advent_opened') || "[]");
+    
+    for (let i = 1; i <= 30; i++) {
+        const div = document.createElement('div');
+        div.className = 'advent-day';
+        
+        if (openedDays.includes(i)) {
+            div.classList.add('opened');
+            div.innerHTML = `🎁`;
+            div.onclick = null; 
+        } else if (i > currentDay) {
+            div.classList.add('locked');
+            div.innerText = i;
+        } else {
+            div.innerText = i;
+            // Создаем canvas для скретча
+            const canvas = document.createElement('canvas');
+            canvas.width = 100;
+            canvas.height = 100;
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            div.appendChild(canvas);
+            
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#333';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.font = 'bold 40px Arial';
+            ctx.fillStyle = '#fff';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(i, canvas.width/2, canvas.height/2);
+            
+            let isDrawing = false;
+            
+            canvas.addEventListener('mousedown', (e) => { isDrawing = true; scratch(e); });
+            canvas.addEventListener('mousemove', (e) => { if (isDrawing) scratch(e); });
+            window.addEventListener('mouseup', () => { isDrawing = false; });
+            
+            function scratch(e) {
+                const rect = canvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const scaleX = canvas.width / rect.width;
+                const scaleY = canvas.height / rect.height;
+                
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.beginPath();
+                ctx.arc(x * scaleX, y * scaleY, 15, 0, Math.PI * 2);
+                ctx.fill();
+                
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let transparent = 0;
+                for (let j = 3; j < data.length; j += 4) {
+                    if (data[j] === 0) transparent++;
+                }
+                if (transparent > (canvas.width * canvas.height * 0.9)) {
+                    canvas.remove();
+                    openAdventDay(i);
+                }
+            }
+        }
+        grid.appendChild(div);
+    }
+}
+function openAdventDay(day) {
+    const prizes = ['100 кредитов', 'Скин AK-47', '500 кредитов', 'Подписка 1 день', 'Пусто'];
+    const prize = prizes[Math.floor(Math.random() * prizes.length)];
+    
+    if (prize === '100 кредитов' || prize === '500 кредитов') {
+        const amount = parseInt(prize);
+        appState.credits += amount;
+        updateCreditsUI();
+    } else if (prize === 'Подписка 1 день') {
+        appState.isBeta = true; appState.days = 1;
+        updateDashboardUI();
+    }
+    
+    const openedDays = JSON.parse(localStorage.getItem('skinglide_advent_opened') || "[]");
+    if (!openedDays.includes(day)) {
+        openedDays.push(day);
+        localStorage.setItem('skinglide_advent_opened', JSON.stringify(openedDays));
+    }
+    
+    saveState();
+    showToast(`Вы открыли день ${day} и получили: ${prize}!`);
+    renderAdvent();
+}
+
+// МУЗЫКА
+let currentAudio = null;
+function openMusicModal(item) {
+    document.getElementById('music-modal').classList.remove('hidden');
+    document.getElementById('music-title').innerText = item.skin;
+    const player = document.getElementById('audio-player');
+    player.src = '';
+    document.getElementById('vinyl').classList.remove('playing');
+}
+function closeMusicModal() {
+    document.getElementById('music-modal').classList.add('hidden');
+    const player = document.getElementById('audio-player');
+    player.pause();
+    document.getElementById('vinyl').classList.remove('playing');
+}
+function loadCustomAudio(e) {
+    const file = e.target.files?.item(0);
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        const player = document.getElementById('audio-player');
+        player.src = ev.target.result;
+        player.play();
+        document.getElementById('vinyl').classList.add('playing');
+    };
+    reader.readAsDataURL(file);
+}
+
+// МАССОВОЕ ВЫДЕЛЕНИЕ
+let selectMode = false;
+function toggleSelectMode() {
+    selectMode = !selectMode;
+    document.getElementById('btn-select-mode').innerText = selectMode ? "Отменить выделение" : "Выделить";
+    document.getElementById('btn-delete-selected').classList.toggle('hidden', !selectMode);
+    document.getElementById('my-inv-grid').classList.toggle('select-mode', selectMode);
+    selectedSkinIndices.clear();
+    renderMyInventory();
+}
+function toggleSkinSelect(idx) {
+    if (!selectMode) return;
+    if (selectedSkinIndices.has(idx)) selectedSkinIndices.delete(idx);
+    else selectedSkinIndices.add(idx);
+    renderMyInventory();
+}
+function deleteSelectedSkins() {
+    if (!selectedSkinIndices.size) return;
+    if (!confirm(`Удалить ${selectedSkinIndices.size} скинов?`)) return;
+    const sorted = Array.from(selectedSkinIndices).sort((a,b)=>b-a);
+    sorted.forEach(idx => appState.inv.splice(idx, 1));
+    selectedSkinIndices.clear();
+    saveState(); updateDashboardUI(); showMyInventory();
 }
 
 // КРЕДИТЫ
@@ -1065,7 +1593,9 @@ function defaultAppState() {
     launcherLinked: false, autoSync: true, accentTheme: "default", customAccent: "",
     customBg: "", bgFilters: { blur: 0, brightness: 1, saturate: 1, opacity: 1, overlay: 0.55 },
     cardFilters: { blur: 0, brightness: 1, hue: 0, grayscale: 0 },
-    profile: { bio: "", status: "online", map: "", public: true, banner: "" }
+    profile: { bio: "", status: "online", map: "", public: true, banner: "" },
+    timeSpent: { totalSeconds: 0, lastStart: Date.now(), daily: {} },
+    siteDecor: "none"
   };
 }
 function hasActiveBeta() { return Boolean(appState.isBeta && !appState.isFrozen); }
@@ -1079,9 +1609,9 @@ function showToast(msg) {
 function toggleTheme() {
   document.body.classList.toggle("light");
   const isLight = document.body.classList.contains("light");
-  const icon = isLight ? '' : '';
-  const t1 = document.getElementById("theme-toggle-1"); if (t1) t1.innerHTML = icon;
-  const t2 = document.getElementById("theme-toggle-2"); if (t2) t2.innerHTML = icon;
+  const iconName = isLight ? 'moon' : 'sun';
+  const t2 = document.getElementById("theme-toggle-2"); 
+  if (t2) t2.innerHTML = `<i data-lucide="${iconName}"></i>`;
   refreshIcons();
 }
 function applyAccent(name) {
@@ -1247,7 +1777,11 @@ function finishLogin(user) {
   if (carouselInterval) { clearInterval(carouselInterval); carouselInterval = null; }
   appState.user = { id: user.id, nick: user.nick, email: user.email };
   appState.avatar = user.avatar || ""; appState.isBeta = Boolean(user.isBeta); appState.days = user.days || 0; appState.inv = user.inv || [];
-  appState.credits = user.credits || 100;
+  appState.credits = Number(localStorage.getItem('skinglide_credits_' + user.id)) || user.credits || 100;
+  
+  if (user.timeSpent) appState.timeSpent = user.timeSpent;
+  else appState.timeSpent = { totalSeconds: 0, lastStart: Date.now(), daily: {} };
+  
   localStorage.setItem("skinglide_session", String(user.id)); localStorage.setItem("skinglide_session_nick", user.nick);
   saveState(); openApp(); notifyLauncherAfterLogin();
 }
@@ -1290,8 +1824,24 @@ function renderProfileTab() {
   document.getElementById("profile-big-nick").innerText = nick;
   const av = document.getElementById("profile-big-avatar");
   if (appState.avatar) av.innerHTML = `<img src="${appState.avatar}" alt="">`; else av.innerText = nick.charAt(0).toUpperCase();
+  
+  const banDiv = document.getElementById("profile-banner");
   const banImg = document.getElementById("profile-banner-img");
-  if (appState.profile.banner) { banImg.src = appState.profile.banner; banImg.classList.remove("hidden"); } else banImg.classList.add("hidden");
+  
+  if (appState.profile.banner) { 
+      if (appState.profile.banner.startsWith("linear-gradient")) {
+          banDiv.style.background = appState.profile.banner;
+          banImg.classList.add("hidden");
+      } else {
+          banDiv.style.background = ""; // Reset
+          banImg.src = appState.profile.banner; 
+          banImg.classList.remove("hidden"); 
+      }
+  } else {
+      banDiv.style.background = ""; // default gradient from css
+      banImg.classList.add("hidden"); 
+  }
+  
   document.getElementById("profile-bio-input").value = appState.profile.bio || "";
   document.getElementById("profile-status-select").value = appState.profile.status || "online";
   document.getElementById("profile-map-select").value = appState.profile.map || "";
@@ -1299,7 +1849,60 @@ function renderProfileTab() {
   const statusMap = { online: ["#34d399","В сети"], idle: ["#fbbf24","Отошёл"], dnd: ["#f87171","Не беспокоить"], offline: ["#64748b","Невидимка"] };
   const [c, t] = statusMap[appState.profile.status] || statusMap.online;
   document.getElementById("profile-big-status").innerHTML = `<span class="status-dot" style="background:${c};"></span>${t}`;
+  
+  updateTimeSpentUI();
 }
+function updateTimeSpentUI() {
+    if (!appState.timeSpent) return;
+    const total = appState.timeSpent.totalSeconds + (Math.floor((Date.now() - appState.timeSpent.lastStart) / 1000));
+    const hours = Math.floor(total / 3600);
+    const mins = Math.floor((total % 3600) / 60);
+    document.getElementById("total-time").innerText = `${hours} ч. ${mins} м.`;
+    
+    const today = new Date().toISOString().split('T')[0];
+    const todaySecs = (appState.timeSpent.daily && appState.timeSpent.daily[today] ? appState.timeSpent.daily[today] : 0) + (Math.floor((Date.now() - appState.timeSpent.lastStart) / 1000));
+    const tHours = Math.floor(todaySecs / 3600);
+    const tMins = Math.floor((todaySecs % 3600) / 60);
+    document.getElementById("today-time").innerText = `${tHours} ч. ${tMins} м.`;
+}
+function showDetailedStats() {
+    if (!appState.user) return;
+    const total = appState.timeSpent.totalSeconds + (Math.floor((Date.now() - appState.timeSpent.lastStart) / 1000));
+    const hours = Math.floor(total / 3600);
+    const mins = Math.floor((total % 3600) / 60);
+    
+    document.getElementById('stat-reg-date').innerText = "С момента создания профиля";
+    document.getElementById('stat-total-time').innerText = `${hours} ч. ${mins} м.`;
+    
+    const today = new Date().toISOString().split('T')[0];
+    const todaySecs = (appState.timeSpent.daily && appState.timeSpent.daily[today] ? appState.timeSpent.daily[today] : 0) + (Math.floor((Date.now() - appState.timeSpent.lastStart) / 1000));
+    const tHours = Math.floor(todaySecs / 3600);
+    const tMins = Math.floor((todaySecs % 3600) / 60);
+    
+    document.getElementById('stat-today-time').innerText = `${tHours} ч. ${tMins} м.`;
+    document.getElementById('stat-skins').innerText = appState.inv.length;
+    document.getElementById('stat-credits').innerText = appState.credits;
+    
+    document.getElementById('stats-modal').classList.remove('hidden');
+}
+function closeStatsModal() {
+    document.getElementById('stats-modal').classList.add('hidden');
+}
+
+setInterval(() => {
+    if (appState.timeSpent && appState.user) {
+        const now = Date.now();
+        const diff = Math.floor((now - appState.timeSpent.lastStart) / 1000);
+        appState.timeSpent.totalSeconds += diff;
+        const today = new Date().toISOString().split('T')[0];
+        if (!appState.timeSpent.daily) appState.timeSpent.daily = {};
+        appState.timeSpent.daily[today] = (appState.timeSpent.daily[today] || 0) + diff;
+        appState.timeSpent.lastStart = now;
+        updateTimeSpentUI();
+        if (Math.random() < 0.1) saveState(); 
+    }
+}, 60000);
+
 function saveProfileBio() { appState.profile.bio = document.getElementById("profile-bio-input").value; saveState(); showToast("Bio сохранено"); }
 function saveProfileStatus() { appState.profile.status = document.getElementById("profile-status-select").value; saveState(); renderProfileTab(); showToast("Статус обновлён"); }
 function saveProfileMap() { appState.profile.map = document.getElementById("profile-map-select").value; saveState(); showToast("Карта обновлена"); }
@@ -1418,16 +2021,36 @@ function updateDashboardUI() {
 function toggleFreezeSub() { if (!appState.isBeta) return; appState.isFrozen = !appState.isFrozen; saveState(); updateDashboardUI(); renderWeaponsGrid(); showToast(appState.isFrozen ? "Заморожена" : "Разморожена"); }
 function switchAppTab(tab) {
   if (tab === "prem" && !hasActiveBeta()) { switchAppTab("sub"); return; }
-  const tabs = ["cabinet", "profile", "inv", "cfg", "prem", "sub", "upd", "rewards"];
+  const tabs = ["cabinet", "profile", "inv", "cfg", "prem", "sub", "upd", "rewards", "advent", "tree"];
   tabs.forEach(t => { document.getElementById("tab-" + t)?.classList.toggle("hidden", t !== tab); document.getElementById("nav-" + t)?.classList.toggle("active", t === tab); });
   if (tab === "inv") showMyInventory();
   if (tab === "profile") renderProfileTab();
   if (tab === "prem") { renderStats(); applyBgFilters(); applyCardFilters(); }
   if (tab === "rewards") updateCreditsUI();
+  if (tab === "advent") renderAdvent();
+  if (tab === "tree") renderTree();
   if (carouselInterval) clearInterval(carouselInterval);
   refreshIcons();
 }
-function showMyInventory() { document.getElementById("inv-mode-my")?.classList.remove("hidden"); document.getElementById("inv-mode-weapons")?.classList.add("hidden"); document.getElementById("inv-mode-skins")?.classList.add("hidden"); document.getElementById("inv-controls")?.classList.remove("hidden"); renderMyInventory(); }
+function showMyInventory() { 
+    selectMode = false;
+    selectedSkinIndices.clear();
+    document.getElementById('btn-select-mode').innerText = "Выделить";
+    document.getElementById('btn-delete-selected').classList.add('hidden');
+    document.getElementById('my-inv-grid').classList.remove('select-mode');
+
+    document.getElementById("inv-mode-my")?.classList.remove("hidden"); 
+    document.getElementById("inv-mode-weapons")?.classList.add("hidden"); 
+    document.getElementById("inv-mode-skins")?.classList.add("hidden"); 
+    document.getElementById("inv-controls")?.classList.remove("hidden"); 
+    renderMyInventory(); 
+}
+function backToWeapons() {
+    document.getElementById("inv-mode-my")?.classList.add("hidden");
+    document.getElementById("inv-mode-weapons")?.classList.remove("hidden");
+    document.getElementById("inv-mode-skins")?.classList.add("hidden");
+    renderWeaponsGrid();
+}
 function getRarityBg(r) { return RARITY_STYLES[r] || RARITY_STYLES["Тайное"]; }
 function getWearFilterStyle(f, seed, isStatTrak) {
     let style = `filter: drop-shadow(0 8px 14px rgba(0,0,0,0.6))`;
@@ -1467,13 +2090,18 @@ function renderMyInventory() {
   
   ge.innerHTML = filtered.map((item, idx) => {
     const origIdx = appState.inv.findIndex(x => x === item);
+    const isSelected = selectedSkinIndices.has(origIdx);
+    const isMusic = item.weapon === "Музыка";
+    
     return `
-    <div class="skin-card" style="background:${getRarityBg(item.rarity)}; perspective: 1000px;" onmousemove="applyTilt(event, this)" onmouseleave="resetTilt(this)"> 
+    <div class="skin-card ${isSelected ? 'selected' : ''}" style="background:${getRarityBg(item.rarity)}; perspective: 1000px;" onclick="${selectMode ? `toggleSkinSelect(${origIdx})` : ''}" onmousemove="applyTilt(event, this)" onmouseleave="resetTilt(this)"> 
+        <div class="select-checkbox ${isSelected ? 'checked' : ''}"></div>
         <div style="display:flex; justify-content:space-between; width:100%; gap:4px;"> 
             <span class="rar-badge">${item.stattrak ? "ST™ " : ""}${item.wear || "FN"}</span> 
             <div style="display:flex; gap:4px;"> 
-                <button class="btn" style="padding:4px 7px; background:rgba(0,0,0,0.45); color:#fff; border:none;" onclick="editInvItem(${origIdx})"><i data-lucide="pencil" style="width:13px;height:13px;"></i></button> 
-                <button class="btn" style="padding:4px 7px; background:rgba(0,0,0,0.45); color:#fff; border:none;" onclick="removeFromInv(${origIdx})"><i data-lucide="x" style="width:13px;height:13px;"></i></button> 
+                ${isMusic ? `<button class="btn" style="padding:4px 7px; background:rgba(0,0,0,0.45); color:#fff; border:none;" onclick="event.stopPropagation(); openMusicModal({skin:'${item.skin.replace(/'/g,"")}', img:'${item.img}'})"><i data-lucide="headphones" style="width:13px;height:13px;"></i></button>` : ''}
+                <button class="btn" style="padding:4px 7px; background:rgba(0,0,0,0.45); color:#fff; border:none;" onclick="event.stopPropagation(); editInvItem(${origIdx})"><i data-lucide="pencil" style="width:13px;height:13px;"></i></button> 
+                <button class="btn" style="padding:4px 7px; background:rgba(0,0,0,0.45); color:#fff; border:none;" onclick="event.stopPropagation(); removeFromInv(${origIdx})"><i data-lucide="x" style="width:13px;height:13px;"></i></button> 
             </div> 
         </div> 
         <img src="${item.img}" onerror="this.onerror=null;this.src=makeArtSvg('${item.weapon.replace(/'/g,"")}','${item.skin.replace(/'/g,"")}','#6366f1','#1e1b4b')" style="${getWearFilterStyle(item.float, item.seed, item.stattrak)}; transition: transform 0.1s ease-out;"> 
@@ -1484,6 +2112,7 @@ function renderMyInventory() {
 }
 
 function applyTilt(e, el) {
+    if (selectMode) return;
     const rect = el.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -1605,9 +2234,22 @@ function openSkinModalByIndex(idx) {
   const isCrate = activeCatalogItem?.type === "crates";
   const isExtra = activeCatalogItem?.cat === "extra" && !isCrate;
   const isWeapon = !isCrate && !isExtra && activeCatalogItem?.cat !== "chickens";
+  const isAgent = activeCatalogItem?.cat === "agents";
   
-  document.getElementById("modal-params").classList.toggle("hidden", !isWeapon);
+  document.getElementById("modal-params").classList.toggle("hidden", !isWeapon && !isAgent);
   document.getElementById("modal-crate-params").classList.toggle("hidden", !isCrate);
+  
+  if (isAgent) {
+      document.getElementById("row-float").classList.add("hidden");
+      document.getElementById("row-seed").classList.add("hidden");
+      document.getElementById("row-sticker").classList.add("hidden");
+      document.getElementById("row-stattrak").classList.add("hidden");
+  } else if (isWeapon) {
+      document.getElementById("row-float").classList.remove("hidden");
+      document.getElementById("row-seed").classList.remove("hidden");
+      document.getElementById("row-sticker").classList.remove("hidden");
+      document.getElementById("row-stattrak").classList.remove("hidden");
+  }
   
   document.getElementById("skin-modal")?.classList.remove("hidden");
   refreshIcons();
@@ -1620,19 +2262,33 @@ function editInvItem(idx) {
   document.getElementById("m-img").src = item.img;
   
   const isCrate = item.weapon === "Кейс";
-  const isExtra = ["Наклейка", "Брелок", "Нашивка", "Графити", "Музыка", "Медаль", "Агент CT", "Агент T"].includes(item.weapon);
-  const isWeapon = !isCrate && !isExtra;
+  const isExtra = ["Наклейка", "Брелок", "Нашивка", "Графити", "Музыка", "Медаль"].includes(item.weapon);
+  const isAgent = ["Агент CT", "Агент T"].includes(item.weapon);
+  const isWeapon = !isCrate && !isExtra && !isAgent;
   
-  document.getElementById("modal-params").classList.toggle("hidden", !isWeapon);
+  document.getElementById("modal-params").classList.toggle("hidden", !isWeapon && !isAgent);
   document.getElementById("modal-crate-params").classList.toggle("hidden", !isCrate);
   
-  if (isWeapon && document.getElementById("m-float")) {
-    document.getElementById("m-float").value = item.float || 0.01;
-    document.getElementById("m-seed").value = item.seed || 1;
-    document.getElementById("m-team").value = item.team || "BOTH";
-    document.getElementById("m-sticker").value = item.sticker || "";
-    document.getElementById("m-stattrak").checked = Boolean(item.stattrak);
+  if (isAgent) {
+      document.getElementById("row-float").classList.add("hidden");
+      document.getElementById("row-seed").classList.add("hidden");
+      document.getElementById("row-sticker").classList.add("hidden");
+      document.getElementById("row-stattrak").classList.add("hidden");
+  } else if (isWeapon) {
+      document.getElementById("row-float").classList.remove("hidden");
+      document.getElementById("row-seed").classList.remove("hidden");
+      document.getElementById("row-sticker").classList.remove("hidden");
+      document.getElementById("row-stattrak").classList.remove("hidden");
+      
+      if (document.getElementById("m-float")) {
+        document.getElementById("m-float").value = item.float || 0.01;
+        document.getElementById("m-seed").value = item.seed || 1;
+        document.getElementById("m-team").value = item.team || "BOTH";
+        document.getElementById("m-sticker").value = item.sticker || "";
+        document.getElementById("m-stattrak").checked = Boolean(item.stattrak);
+      }
   }
+  
   if (isCrate && document.getElementById("m-crate-key")) {
     document.getElementById("m-crate-key").value = item.crateKey || "Нет ключа";
     document.getElementById("m-crate-count").value = 1;
@@ -1646,8 +2302,9 @@ function confirmAddSkin() {
   if (!modalSkinData) return;
   const ab = hasActiveBeta(), ms = ab ? 10000 : 25;
   const isCrate = modalSkinData.weapon === "Кейс";
-  const isExtra = ["Наклейка", "Брелок", "Нашивка", "Графити", "Музыка", "Медаль", "Агент CT", "Агент T"].includes(modalSkinData.weapon);
-  const isWeapon = !isCrate && !isExtra;
+  const isExtra = ["Наклейка", "Брелок", "Нашивка", "Графити", "Музыка", "Медаль"].includes(modalSkinData.weapon);
+  const isAgent = ["Агент CT", "Агент T"].includes(modalSkinData.weapon);
+  const isWeapon = !isCrate && !isExtra && !isAgent;
   
   let builtItem = { ...modalSkinData };
   
@@ -1657,7 +2314,7 @@ function confirmAddSkin() {
     builtItem.crateKey = key;
     if (editingInvIndex >= 0) appState.inv.splice(editingInvIndex, 1, builtItem);
     else { if (appState.inv.length + count > ms) { showToast("Лимит"); return; } for (let i = 0; i < count; i++) appState.inv.push({ ...builtItem, id: Date.now() + i }); }
-  } else if (isExtra) {
+  } else if (isExtra || isAgent) {
     if (editingInvIndex >= 0) appState.inv.splice(editingInvIndex, 1, builtItem);
     else { if (appState.inv.length + 1 > ms) { showToast("Лимит"); return; } appState.inv.push(builtItem); }
   } else {
@@ -1672,13 +2329,75 @@ function confirmAddSkin() {
   }
   saveState(); updateDashboardUI(); closeSkinModal(); showMyInventory(); showToast("Добавлено");
 }
+
+// CFG MANAGER
+function exportCfg() {
+    if (!appState.inv.length) { showToast("Инвентарь пуст"); return; }
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify({ inv: appState.inv, name: "SkinGlide CFG" }));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", "skinglide_cfg.json");
+    document.body.appendChild(dlAnchor);
+    dlAnchor.click();
+    dlAnchor.remove();
+    showToast("CFG скачан");
+}
+function importCfg(e) {
+    const file = e.target.files?.item(0); if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        try {
+            const data = JSON.parse(ev.target.result);
+            if (data && Array.isArray(data.inv)) {
+                appState.inv = data.inv;
+                appState.cfgs.push({ name: "Импорт " + new Date().toLocaleTimeString(), date: new Date().toLocaleDateString(), items: JSON.parse(JSON.stringify(appState.inv)) });
+                saveState(); updateDashboardUI(); showMyInventory();
+                showToast("CFG успешно загружен и применён");
+            } else {
+                showToast("Неверный формат CFG");
+            }
+        } catch (err) { showToast("Ошибка чтения файла"); }
+    };
+    reader.readAsText(file);
+}
 function saveCurrentToCfg() { if (!appState.inv.length) { showToast("Добавьте скин"); return; } const n = prompt("Название:", "Сборка #" + (appState.cfgs.length + 1)); if (!n) return; appState.cfgs.push({ name: n, date: new Date().toLocaleDateString("ru-RU"), items: JSON.parse(JSON.stringify(appState.inv)) }); saveState(); renderCfgList(); showToast("Сохранено"); }
-function renderCfgList() { const el = document.getElementById("cfg-list"); if (!el) return; if (!appState.cfgs.length) { el.innerHTML = `<div class="card-panel" style="grid-column:1/-1; text-align:center; color:var(--sub);">Пусто.</div>`; return; } el.innerHTML = appState.cfgs.map((c, i) => `<div class="card-panel"><div style="font-weight:800; font-size:16px; margin-bottom:6px;">${c.name}</div><div style="font-size:13px; color:var(--sub); margin-bottom:14px;">${c.items.length} шт. • ${c.date}</div><div style="display:flex; gap:10px;"><button class="btn btn-primary" style="flex:1;" onclick="loadCfg(${i})">Применить</button><button class="btn btn-danger" onclick="deleteCfg(${i})"><i data-lucide="trash-2"></i></button></div></div>`).join(""); refreshIcons(); }
+function renderCfgList() { 
+    const el = document.getElementById("cfg-list"); if (!el) return; 
+    const q = document.getElementById("cfg-search")?.value.trim().toLowerCase() || "";
+    const filtered = appState.cfgs.filter(c => c.name.toLowerCase().includes(q));
+    if (!filtered.length) { el.innerHTML = `<div class="card-panel" style="grid-column:1/-1; text-align:center; color:var(--sub);">Пусто.</div>`; return; } 
+    el.innerHTML = filtered.map((c, i) => `<div class="card-panel"><div style="font-weight:800; font-size:16px; margin-bottom:6px;">${c.name}</div><div style="font-size:13px; color:var(--sub); margin-bottom:14px;">${c.items.length} шт. • ${c.date}</div><div style="display:flex; gap:10px;"><button class="btn btn-primary" style="flex:1;" onclick="loadCfg(${i})">Применить</button><button class="btn btn-danger" onclick="deleteCfg(${i})"><i data-lucide="trash-2"></i></button></div></div>`).join(""); 
+    refreshIcons(); 
+}
+function deleteAllCfgs() {
+    if (!confirm("Удалить все сохранённые CFG?")) return;
+    appState.cfgs = [];
+    saveState(); renderCfgList();
+}
 function loadCfg(i) { const c = appState.cfgs[i]; if (!c) return; appState.inv = JSON.parse(JSON.stringify(c.items)); saveState(); updateDashboardUI(); switchAppTab("inv"); }
 function deleteCfg(i) { appState.cfgs.splice(i, 1); saveState(); renderCfgList(); }
 function generateBetaKey() { const rnd = () => Math.random().toString(36).substring(2, 6).toUpperCase(); appState.lastGenKey = `SG-BETA-${rnd()}-${rnd()}`; const el = document.getElementById("gen-key-display"); if (el) el.innerText = appState.lastGenKey; }
 function copyGeneratedKey() { if (!appState.lastGenKey) generateBetaKey(); const key = appState.lastGenKey; if (navigator.clipboard?.writeText) navigator.clipboard.writeText(key).catch(() => {}); const keyInput = document.getElementById("key-input"); if (keyInput) keyInput.value = key; switchAppTab("cabinet"); showToast("Ключ вставлен"); }
 function activateKey() { const v = document.getElementById("key-input")?.value.trim().toUpperCase() || ""; if (!v.startsWith("SG-BETA-")) { showToast("Неверный формат"); return; } appState.isBeta = true; appState.isFrozen = false; appState.days = 30; saveState(); updateDashboardUI(); renderWeaponsGrid(); showToast("Подписка активирована"); }
+
+function startSantaMinigame() {
+    showToast("Мини-игра в разработке!");
+}
+
+function renderTree() {
+    const container = document.getElementById('tree-ornaments');
+    if (!container) return;
+    container.innerHTML = '';
+    for (let i = 0; i < 10; i++) {
+        const ball = document.createElement('div');
+        ball.className = 'ornament';
+        ball.style.left = `${Math.random() * 80 + 10}%`;
+        ball.style.top = `${Math.random() * 60 + 10}%`;
+        ball.style.background = `radial-gradient(circle at 30% 30%, #fff, ${['#ef4444', '#3b82f6', '#f59e0b', '#10b981'][i%4]})`;
+        ball.innerText = i + 1;
+        container.appendChild(ball);
+    }
+}
 
 const LAUNCHER_SYNC_URL = "http://127.0.0.1:48123/callback";
 window.__launcherOnline = false;
@@ -1691,6 +2410,7 @@ if (_urlParams.get("launcher") === "1") {
 function saveState() {
   if (!appState.user || !appState.user.id) return;
   localStorage.setItem("skinglide_state_" + appState.user.id, JSON.stringify(appState));
+  localStorage.setItem("skinglide_credits_" + appState.user.id, appState.credits);
 
   pushToLauncherSilent();
 
@@ -1706,7 +2426,8 @@ function saveState() {
         isBeta: appState.isBeta,
         days: appState.days,
         avatar: appState.avatar,
-        credits: appState.credits
+        credits: appState.credits,
+        timeSpent: appState.timeSpent
       })
     }).catch(() => {});
   }, 500);
@@ -1766,11 +2487,9 @@ setInterval(async () => {
     if (data.success && data.user) {
       const serverBeta = Boolean(data.user.isBeta);
       const serverDays = data.user.days || 0;
-      const serverCredits = data.user.credits || 0;
-      if (serverBeta !== appState.isBeta || serverDays !== appState.days || serverCredits !== appState.credits) {
+      if (serverBeta !== appState.isBeta || serverDays !== appState.days) {
         appState.isBeta = serverBeta;
         appState.days = serverDays;
-        appState.credits = serverCredits;
         updateDashboardUI();
         pushToLauncherSilent();
       }
@@ -1816,8 +2535,13 @@ if (_sessionId) {
         appState.isBeta = Boolean(data.user.isBeta);
         appState.days = data.user.days || 0;
         appState.inv = data.user.inv || [];
-        appState.credits = data.user.credits || 100;
+        appState.credits = Number(localStorage.getItem('skinglide_credits_' + data.user.id)) || data.user.credits || 100;
+        
+        if (data.user.timeSpent) appState.timeSpent = data.user.timeSpent;
+        else appState.timeSpent = { totalSeconds: 0, lastStart: Date.now(), daily: {} };
+        
         openApp();
+        if (appState.siteDecor !== 'none') setSiteDecor(appState.siteDecor);
         pushToLauncherSilent();
       } else {
         localStorage.removeItem("skinglide_session");
